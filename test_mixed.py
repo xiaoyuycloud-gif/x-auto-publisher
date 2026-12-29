@@ -40,7 +40,7 @@ class MixedTest(unittest.TestCase):
         import json
         bank = json.loads((Path(mixed.__file__).parent/'content/captions.json').read_text())
         self.assertEqual(len(bank), 1000)
-        self.assertEqual(len({r[2].casefold() for r in bank}), 1000)
+        self.assertEqual(len({tuple(r) for r in bank}), 1000)
         state = p.initial()
         with patch.object(mixed, "paired", side_effect=lambda text, *a: text):
             for i in range(1003):
@@ -51,7 +51,10 @@ class MixedTest(unittest.TestCase):
                     self.assertEqual(text.splitlines()[2], bank[i][2])
                 else:
                     self.assertNotIn(text.splitlines()[2], [r[2] for r in bank])
-                self.assertLessEqual(len(text.encode('utf-16-le'))//2, 280)
+                lines = text.split("\n\n")
+                self.assertEqual(len(lines), 3)
+                self.assertTrue(all(1 <= len(line.split()) <= 6 for line in lines))
+                self.assertLessEqual(len(text), 100)
                 key = p.digest(text.encode())
                 self.assertNotIn(key, state["items"])
                 state["items"][key] = {"file":mode, "status":"sent"}

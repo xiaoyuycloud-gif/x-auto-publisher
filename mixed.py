@@ -7,29 +7,12 @@ from itertools import product
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
 
 COLORS = ['#ffcd91','#ffbacb','#bfe2ff','#d7c3ff','#ade4cd','#d7b883','#ece8df','#ffac92']
-LINES = [
-    ("Small steps", "One day at a time 🌱"),
-    ("Show up", "Even five minutes count ⏳"),
-    ("Stay curious", "Ask one more question 💡"),
-    ("Start today", "Make the first draft messy ✍️"),
-    ("Keep going", "Celebrate the little wins 🏆"),
-    ("Take a breath", "Rest is part of the work 🌙"),
-    ("Try again", "Give that idea another shot 🎯"),
-    ("Be kind", "Cheer on a new creator 💛"),
-]
-QUESTIONS = [
-    ("Your next goal", "What are you aiming for this month? 🎯"),
-    ("Small wins", "What went right today? 🌟"),
-    ("Day one", "What made you start creating? 🌱"),
-    ("Your craft", "What are you learning this week? 📚"),
-    ("In progress", "What are you building right now? 🛠️"),
-    ("Inspiration", "Who inspired your latest post? 💡"),
-    ("Say hello", "Where are you posting from? 🌍"),
-    ("Your routine", "What helps you stay consistent? ☀️"),
-]
-CLOSERS = ["Glad you're here 💛", "Thanks for reading 🌻", "Onward together 🚀",
-           "See you tomorrow ☀️", "Here's to small wins 🥂", "Enjoy the journey 🌿",
-           "One step closer ✨", "Keep creating 🎨"]
+LINES = ["New Beginnings 🌅", "Stay Curious 💡", "Keep Going 🔥", "Look Ahead 🌈",
+         "Find Your Spark ✨", "Stay Kind 💛", "Make Today Count ☀️", "Stay Open 🌿"]
+QUESTIONS = ["Your Next Step? 👣", "What’s Your Goal? 🎯", "What Inspires You? 💡",
+             "One Win Today? 🏆", "What’s Next? 🚀", "Any Advice? 💬", "Your Best Tip? 📝", "What’s New? 👋"]
+CLOSERS = ["Better Together 🤝", "Onward Together 🚀", "Keep Growing 🌱", "Enjoy the Ride 🌈",
+           "One Day at a Time 🌻", "Bright Days Ahead ✨", "Dream Big 💫", "Shine On 💛"]
 KINDS = ('goal','quote','question')
 
 
@@ -54,36 +37,22 @@ def options(state, cfg, folder, recent):
         if hashlib.sha256(text.encode()).hexdigest() in state["items"]:
             continue
         return paired(text, title, subtitle, kind, visual_index, folder, recent)
-    # Continue with the original captions once this category is exhausted.
-    turn = n // 3
-    edition = turn // 64 + 1
-    def rotate(seq, offset):
-        k = offset % len(seq)
-        return seq[k:] + seq[:k]
-    starts = QUESTIONS if kind == 'question' else LINES
-    for (title, line), ending, (_, extra) in product(
-            rotate(starts, turn + (3 if kind == "quote" else 0)), rotate(CLOSERS, turn + turn//8 + KINDS.index(kind)*2), rotate(LINES, turn+5+turn//8)):
-        if kind == 'goal':
-            line = f"{title} — {line[0].lower()}{line[1:]}"
-            title = target
-            heading = f"Road to {target} verified followers 🎯"
-            subtitle = "Verified Followers"
-        elif kind == 'quote':
-            heading, subtitle = title, "A daily reminder"
-            if extra == line:
-                continue
-            ending = extra + " " + ending
-        else:
-            heading, subtitle = title, "Over to you"
-            ending = "Tell me below 👇 " + ending
+    # Keep three short lines even after exhausting the primary bank.
+    if kind == "goal":
+        labels = ["Road to " + target + " verified followers 🎯", "Goal: " + target + " verified followers 🎯"]
+    elif kind == "quote":
+        labels = ["New Day", "Stay Strong", "Keep Moving", "Fresh Start"]
+    else:
+        labels = ["Your Turn", "Quick Chat", "Open Mic", "Checking In"]
+    bodies = QUESTIONS if kind == "question" else LINES
+    endings = ["One Line 💬", "Tell Me More 👋", "Let’s Talk ☕", "Over to You 🎤"] if kind == "question" else CLOSERS
+    for line, ending, heading in product(bodies, endings, labels):
         text = f"{heading}\n\n{line}\n\n{ending}"
-        if edition > 1:
-            text += f" · Vol. {edition}"
-        key = hashlib.sha256(text.encode()).hexdigest()
-        if key in state['items']:
+        if hashlib.sha256(text.encode()).hexdigest() in state["items"]:
             continue
-
-        return paired(text, title, subtitle, kind, visual_index, folder, recent)
+        title = target if kind == "goal" else heading
+        subtitle = dict(goal="Verified Followers", quote="A daily reminder", question="Over to you")[kind]
+        return paired(text, title, subtitle, kind, cfg.get("style_offset", 0) + n, folder, recent)
     return []
 
 
@@ -156,6 +125,6 @@ def restore(item, folder):
         return
     heading = item["text"].splitlines()[0]
     kind = item["file"]
-    title = heading.split()[2] if kind == "goal" else heading
+    title = heading.split()[-4] if kind == "goal" else heading
     subtitle = dict(goal="Verified Followers", quote="A daily reminder", question="Over to you")[kind]
     poster(path, title, subtitle, kind)
