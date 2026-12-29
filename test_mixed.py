@@ -25,7 +25,9 @@ class MixedTest(unittest.TestCase):
                 self.assertEqual(kind, mode)
                 self.assertNotIn(key, state["items"])
                 self.assertEqual(len(text.split('\n\n')), 3)
-                self.assertIn('3,000 verified followers', text.splitlines()[0])
+                value = int(text.splitlines()[0].split()[0][1:])
+                self.assertTrue(500 <= value <= 3000 and value % 10 == 0)
+                self.assertTrue(text.startswith(f'+{value} verified followers '))
                 self.assertTrue(images[0][0].name.startswith('card-num_'))
                 path, h = images[0]
                 self.assertNotIn(h, recent)
@@ -48,12 +50,15 @@ class MixedTest(unittest.TestCase):
                 text = mixed.options(state, {"goal":3000}, None, set())
                 if i < 1000:
                     self.assertEqual(bank[i][0], mode)
-                    self.assertEqual(text.splitlines()[2], bank[i][2])
+                    self.assertIn(text.splitlines()[2], [row[2] for row in bank if row[0] == mode])
                 else:
-                    self.assertNotIn(text.splitlines()[2], [r[2] for r in bank])
+                    self.assertIn(text.splitlines()[2], mixed.QUESTIONS if mode == 'question' else mixed.LINES)
                 lines = text.split("\n\n")
                 self.assertEqual(len(lines), 3)
-                self.assertIn('3,000 verified followers', lines[0])
+                value = int(lines[0].split()[0][1:])
+                self.assertTrue(500 <= value <= 3000 and value % 10 == 0)
+                self.assertTrue(lines[0].startswith(f'+{value} verified followers '))
+                self.assertIn(lines[2], mixed.TARGET_CLOSERS)
                 self.assertTrue(all(1 <= len(line.split()) <= 6 for line in lines))
                 self.assertLessEqual(len(text), 100)
                 key = p.digest(text.encode())
@@ -98,3 +103,12 @@ class MixedTest(unittest.TestCase):
             path.unlink()
             mixed.restore(dict(images=[path.name], text="Goal: 3,000 verified followers 🎯", file="quote"),Path(d))
             self.assertEqual(p.digest(path.read_bytes()), expected)
+
+    def test_random_range_and_stability(self):
+        state = p.initial()
+        values = [int(mixed.pick_target(state, n, 3)) for n in range(1000)]
+        self.assertTrue(all(500 <= value <= 3000 and value % 10 == 0 for value in values))
+        self.assertGreater(len(set(values)), 225)
+        self.assertEqual(mixed.pick_target(state, 7, 3), mixed.pick_target(state, 7, 3))
+        state["items"]["test"] = {"status":"sent", "text":f"+{values[7]} verified followers 🎯"}
+        self.assertNotEqual(mixed.pick_target(state, 7, 3), str(values[7]))
