@@ -31,7 +31,7 @@ class DashboardTests(unittest.TestCase):
                 key, text, imgs, kind = mixed.options(state, {"dashboard_cards": True}, folder, p.recent_image_hashes(state))[0]
                 path, digest = imgs[0]
                 self.assertEqual(kind, mixed.KINDS[i % 3])
-                self.assertEqual(path.name.startswith("card-dashboard-"), i % 4 == 0)
+                self.assertEqual(path.name.startswith("card-dashboard_v2-"), i % 4 == 0)
                 self.assertNotIn(digest, p.recent_image_hashes(state))
                 with Image.open(path) as img:
                     self.assertEqual(img.size, (1200, 1200))
@@ -52,3 +52,15 @@ class DashboardTests(unittest.TestCase):
             key2, text2, imgs2, kind2 = mixed.dashboard_options(state,"goal",0,folder,{h})[0]
             self.assertNotEqual(key, key2)
             self.assertNotEqual(h, imgs2[0][1])
+
+    def test_legacy_dashboard_replay(self):
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d)
+            path = folder / "card-dashboard-12-example.png"
+            cards.render(path, 12, version=1)
+            expected = p.digest(path.read_bytes())
+            path.unlink()
+            mixed.restore(dict(images=[path.name], text=cards.caption(12), file="goal"), folder)
+            self.assertEqual(p.digest(path.read_bytes()), expected)
+            cards.render(path, 12, version=2)
+            self.assertNotEqual(p.digest(path.read_bytes()), expected)
