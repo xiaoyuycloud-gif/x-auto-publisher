@@ -99,7 +99,7 @@
       "month": "2026-12"
     },
     "c984eaf2601ecd30e8f66a170febfee7b9425512c201f4dd3cad12e4cc4ecef0": {
-      "status": "uncertain",
+      "status": "sent",
       "file": "quote",
       "text": "Real Stories\n\nWrite for One Person ✍️\n\nFind Your Audience 📣",
       "images": [
@@ -109,25 +109,25 @@
         "4db42ed9c2b16cb05d16fc301b5c09b9cf082fda7d868e0d57f72bc2cd822610"
       ],
       "attempts": 0,
-      "attempt_id": "52524018101:1",
-      "submission_started_at": 1798548536
+      "buffer_id": "6b33ac3a131484acaef580ec",
+      "month": "2026-12"
     }
   },
-  "next_at": 1798553814,
+  "next_at": 1798552979.533,
   "pause": "",
   "requests": [],
   "organization_id": "6b31ed8f27f9b66c1beaf664",
   "api_rate": {
     "remaining": {
-      "15m": 147,
-      "24h": 597,
-      "30d": 960
+      "15m": 149,
+      "24h": 596,
+      "30d": 959
     },
     "reset_in": {
-      "15m": 897,
-      "24h": 86397,
-      "30d": 2484615
+      "15m": 900,
+      "24h": 80048,
+      "30d": 2478267
     },
-    "observed_at": 1798542189
+    "observed_at": 1798548537
   }
 }
