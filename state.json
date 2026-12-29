@@ -85,7 +85,7 @@
       "month": "2026-12"
     },
     "7f9649a109db8a615ed755731fb8f8929d1947dd2c64d299f668cd7f171da96f": {
-      "status": "uncertain",
+      "status": "sent",
       "file": "goal",
       "text": "Road to 3,000 verified followers 🎯\n\nImagine finding a whole new project inside a forgotten outline.\n\nWhat would you bring back? 🪄",
       "images": [
@@ -95,25 +95,25 @@
         "51deef02a7ba21158473cad029150fe07381153b9fb3d4f62750c639a38b94a1"
       ],
       "attempts": 0,
-      "attempt_id": "52506663613:1",
-      "submission_started_at": 1798542187
+      "buffer_id": "6b33936ee37a0bfc402d263b",
+      "month": "2026-12"
     }
   },
-  "next_at": 1798547103,
+  "next_at": 1798546631.671,
   "pause": "",
   "requests": [],
   "organization_id": "6b31ed8f27f9b66c1beaf664",
   "api_rate": {
     "remaining": {
-      "15m": 148,
-      "24h": 598,
-      "30d": 961
+      "15m": 147,
+      "24h": 597,
+      "30d": 960
     },
     "reset_in": {
-      "15m": 900,
-      "24h": 86400,
-      "30d": 2484619
+      "15m": 897,
+      "24h": 86397,
+      "30d": 2484615
     },
-    "observed_at": 1798542185
+    "observed_at": 1798542189
   }
 }
