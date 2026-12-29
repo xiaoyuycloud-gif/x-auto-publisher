@@ -141,7 +141,7 @@
       "month": "2026-12"
     },
     "acb4f02c2bbdb3f7fba5c88044308ec61ec6622a2647d7a8b35c46d65eabf615": {
-      "status": "reserved",
+      "status": "uncertain",
       "file": "quote",
       "text": "+1990 verified followers 🎯🚀\n\nGo First 🦋\n\nAim High, Keep Going 🔥",
       "images": [
@@ -151,7 +151,8 @@
         "256dcedbafbcfc45e3c23d973745b1b849f332b20720c09e56732746e4494a21"
       ],
       "attempts": 0,
-      "attempt_id": "52596635026:1"
+      "attempt_id": "52596635026:1",
+      "submission_started_at": 1798572540
     }
   },
   "next_at": 1798576318,
