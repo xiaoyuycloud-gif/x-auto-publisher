@@ -167,9 +167,22 @@
       "attempts": 0,
       "buffer_id": "6b341a2d131484acae282f59",
       "month": "2026-12"
+    },
+    "9ed4bdce198b161db6fa16af0b74e190ea42174844ba3a80fb1e073d1e7a51b5": {
+      "status": "reserved",
+      "file": "goal",
+      "text": "+2620 verified followers 🎯💪\n\nChoose Joy 🥳\n\nOne Goal, One Step ⏳",
+      "images": [
+        "card-art-9-9ed4bdce198b161db6fa16af0b74e190ea42174844ba3a80fb1e073d1e7a51b5.png"
+      ],
+      "image_hashes": [
+        "4b6ea1d1bb59e9dfb0e8f13242a88afe2dc1a97f3c4f03e61a3fb9a19b74a4f5"
+      ],
+      "attempts": 0,
+      "attempt_id": "52620239835:1"
     }
   },
-  "next_at": 1798580526.367,
+  "next_at": 1798584486,
   "pause": "",
   "requests": [],
   "organization_id": "6b31ed8f27f9b66c1beaf664",
