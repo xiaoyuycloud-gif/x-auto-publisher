@@ -1,6 +1,6 @@
 # X 自动发布
 
-GitHub Actions 每五分钟检查一次。Buffer 确认发送后，程序随机等待 70–90 分钟。GitHub 调度延迟或 Buffer 排队可能延长实际间隔。
+GitHub Actions 每五分钟检查一次。Buffer 确认发送后，程序随机等待 55–65 分钟。GitHub 调度延迟或 Buffer 排队可能延长实际间隔。
 
 ## 日常运行
 

@@ -250,8 +250,8 @@ def main():
         save(state_path, state)
         return
     if mode == "test":
-        assert cfg["interval_min_minutes"] == 70
-        assert cfg["interval_max_minutes"] == 90
+        assert cfg["interval_min_minutes"] == 55
+        assert cfg["interval_max_minutes"] == 65
         assert not due(initial(), {"posting_enabled": False}, 100)
         assert count_month(initial(), "2026-12") == 0
         print("Basic checks passed")

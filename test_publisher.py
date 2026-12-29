@@ -58,9 +58,9 @@ class PublisherTests(unittest.TestCase):
         self.assertTrue(p.due(s, {"posting_enabled": True}, 200))
 
     def test_interval(self):
-        cfg = {"interval_min_minutes": 70, "interval_max_minutes": 90}
+        cfg = {"interval_min_minutes": 55, "interval_max_minutes": 65}
         for _ in range(100):
-            self.assertTrue(70*60 <= p.next_time(cfg, 0) <= 90*60)
+            self.assertTrue(55*60 <= p.next_time(cfg, 0) <= 65*60)
 
     def test_success_count(self):
         s = p.initial()
