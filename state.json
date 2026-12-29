@@ -183,7 +183,7 @@
       "month": "2026-12"
     },
     "3491b68b9c55c444adeb276ef5a1d53a7612b1fed01cdf046f41a22d2604878c": {
-      "status": "uncertain",
+      "status": "sent",
       "file": "quote",
       "text": "Mock progress: 458.9K / 500K 🎯\n\nVisualize the goal 💡\n\nKeep Building 🚀",
       "images": [
@@ -193,25 +193,25 @@
         "a43487399b6414b5167b94e4c60d544b595ca2d9c6c4bede64d3b54c6cb171fa"
       ],
       "attempts": 0,
-      "attempt_id": "52630547744:1",
-      "submission_started_at": 1798584462
+      "buffer_id": "6b34389083506ddaddf7aefb",
+      "month": "2026-12"
     }
   },
-  "next_at": 1798588361,
+  "next_at": 1798588005.828,
   "pause": "",
   "requests": [],
   "organization_id": "6b31ed8f27f9b66c1beaf664",
   "api_rate": {
     "remaining": {
       "15m": 149,
-      "24h": 591,
-      "30d": 954
+      "24h": 590,
+      "30d": 953
     },
     "reset_in": {
       "15m": 900,
-      "24h": 47937,
-      "30d": 2446155
+      "24h": 44122,
+      "30d": 2442341
     },
-    "observed_at": 1798580649
+    "observed_at": 1798584464
   }
 }
