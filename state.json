@@ -125,9 +125,22 @@
       "attempts": 0,
       "buffer_id": "6b33ec722a68e87cc66e707a",
       "month": "2026-12"
+    },
+    "0c4663c01d56e521bc74b228d727fe60cc7fecb4e17bca24a0451f2e1dd8232e": {
+      "status": "reserved",
+      "file": "goal",
+      "text": "+2240 verified followers 🎯🚀\n\nClose a Tab ⚡\n\nSet Your Sights Higher 🏆",
+      "images": [
+        "card-art-6-0c4663c01d56e521bc74b228d727fe60cc7fecb4e17bca24a0451f2e1dd8232e.png"
+      ],
+      "image_hashes": [
+        "8001a02534d31cfbc694fd68d2e38495bc03d498537b83e22c5de425555b5d2b"
+      ],
+      "attempts": 0,
+      "attempt_id": "52584641334:1"
     }
   },
-  "next_at": 1798568340.296,
+  "next_at": 1798572176,
   "pause": "",
   "requests": [],
   "organization_id": "6b31ed8f27f9b66c1beaf664",
