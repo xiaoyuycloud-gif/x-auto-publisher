@@ -49,8 +49,8 @@ def dashboard_options(state, kind, n, folder, recent):
         key = hashlib.sha256(text.encode()).hexdigest()
         if key in state["items"]:
             continue
-        path = folder / f"card-dashboard-{variant}-{key}.png"
-        dashboard_cards.render(path, variant)
+        path = folder / f"card-dashboard_v2-{variant}-{key}.png"
+        dashboard_cards.render(path, variant, version=2)
         h = hashlib.sha256(path.read_bytes()).hexdigest()
         if h not in recent:
             return [(key, text, [(path, h)], kind)]
@@ -232,9 +232,9 @@ def restore(item, folder):
         return
     heading = item["text"].splitlines()[0]
     kind = item["file"]
-    if name.startswith("card-dashboard-"):
+    if name.startswith(("card-dashboard-", "card-dashboard_v2-")):
         variant = int(name.split("-")[2])
-        dashboard_cards.render(path, variant)
+        dashboard_cards.render(path, variant, version=2 if name.startswith("card-dashboard_v2-") else 1)
     elif name.startswith(("card-number-", "card-num_", "card-art-")):
         match = re.search(r"[0-9][0-9,]*", heading)
         if not match:
