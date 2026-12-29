@@ -1,7 +1,10 @@
 name: Publish X
 on:
   schedule:
-    - cron: '1-59/5 * * * *'
+    - cron: '*/5 * * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-x.yml']
   workflow_dispatch:
 permissions:
   contents: write
