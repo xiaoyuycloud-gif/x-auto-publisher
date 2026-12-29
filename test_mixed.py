@@ -28,7 +28,7 @@ class MixedTest(unittest.TestCase):
                 value = int(text.splitlines()[0].split()[0][1:])
                 self.assertTrue(500 <= value <= 3000 and value % 10 == 0)
                 self.assertTrue(text.startswith(f'+{value} verified followers '))
-                self.assertTrue(images[0][0].name.startswith('card-num_'))
+                self.assertTrue(images[0][0].name.startswith('card-art-'))
                 path, h = images[0]
                 self.assertNotIn(h, recent)
                 self.assertLess(path.stat().st_size, 5000000)
@@ -77,7 +77,7 @@ class MixedTest(unittest.TestCase):
                 text = f"Road to 3,000 verified followers 🎯\n\nKeep going! {n}"
                 _, _, images, _ = mixed.paired(text,title,subtitle,kind,n,Path(d),seen)[0]
                 path, digest = images[0]
-                self.assertEqual(path.name.split("-")[1], "num_" + styles.STYLES[n % len(styles.STYLES)])
+                self.assertEqual(path.name.split("-")[1], "art")
                 self.assertNotIn(digest, seen)
                 seen.add(digest)
                 with Image.open(path) as image:
@@ -112,3 +112,20 @@ class MixedTest(unittest.TestCase):
         self.assertEqual(mixed.pick_target(state, 7, 3), mixed.pick_target(state, 7, 3))
         state["items"]["test"] = {"status":"sent", "text":f"+{values[7]} verified followers 🎯"}
         self.assertNotEqual(mixed.pick_target(state, 7, 3), str(values[7]))
+
+    def test_art_style_variety(self):
+        import art_cards
+        schemes = [art_cards.selection(n)[0][0] for n in range(120)]
+        for n in range(0, 120, 8):
+            self.assertEqual(len(set(schemes[n:n+8])), 8)
+        self.assertTrue(all(a != b for a,b in zip(schemes, schemes[1:])))
+        self.assertEqual(len({art_cards.selection(n)[1] for n in range(8)}), 4)
+    
+    def test_previous_eight_style_replay(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "card-num_gold-2-test.png"
+            mixed.poster(path, "1090", "Verified Followers", "quote")
+            expected = p.digest(path.read_bytes())
+            path.unlink()
+            mixed.restore(dict(images=[path.name], text="+1090 verified followers 🎯", file="quote"),Path(d))
+            self.assertEqual(p.digest(path.read_bytes()), expected)
