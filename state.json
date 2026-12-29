@@ -113,7 +113,7 @@
       "month": "2026-12"
     },
     "f1eae03d9acfe8b5b23b6027fbf625ad8e8201ca6085774e03514bd51b4c74aa": {
-      "status": "uncertain",
+      "status": "sent",
       "file": "question",
       "text": "+710 verified followers 🎯\n\nWhat Inspires You? 💡\n\nMake It Your Goal 🎯",
       "images": [
@@ -123,25 +123,25 @@
         "39e0961a87a4592d0a66165b04355d717c1228a53e9eb08c342f2baa08d57162"
       ],
       "attempts": 0,
-      "attempt_id": "52573959126:1",
-      "submission_started_at": 1798564974
+      "buffer_id": "6b33ec722a68e87cc66e707a",
+      "month": "2026-12"
     }
   },
-  "next_at": 1798568632,
+  "next_at": 1798568340.296,
   "pause": "",
   "requests": [],
   "organization_id": "6b31ed8f27f9b66c1beaf664",
   "api_rate": {
     "remaining": {
       "15m": 149,
-      "24h": 596,
-      "30d": 959
+      "24h": 595,
+      "30d": 958
     },
     "reset_in": {
       "15m": 900,
-      "24h": 80048,
-      "30d": 2478267
+      "24h": 63608,
+      "30d": 2461827
     },
-    "observed_at": 1798548537
+    "observed_at": 1798564977
   }
 }
