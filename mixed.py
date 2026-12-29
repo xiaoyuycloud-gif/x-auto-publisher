@@ -16,30 +16,34 @@ CLOSERS = ["Better Together 🤝", "Onward Together 🚀", "Keep Growing 🌱", 
 KINDS = ('goal','quote','question')
 
 
+SUBTITLES = dict(goal="Verified Followers", quote="A daily reminder", question="Over to you")
+
+
 def options(state, cfg, folder, recent):
-    history = [v for v in state['items'].values()
-               if v['status'] == 'sent' and v.get('file') in KINDS]
-    n = len(history)
-    kind = KINDS[n % 3]
+    n = sum(v['status'] == 'sent' and v.get('file') in KINDS
+            for v in state['items'].values())
+    kind = KINDS[n % len(KINDS)]
     visual_index = n + cfg.get("style_offset", 0)
     target = f"{int(cfg['goal']):,}"
-    bank = Path(__file__).parent / "content" / "captions.json"
-    for mode, label, body, closing in json.loads(bank.read_text(encoding="utf-8")):
-        if mode != kind:
-            continue
-        if kind == "goal":
-            heading = f"Road to {target} verified followers 🎯"
-            title, subtitle = target, "Verified Followers"
-        else:
-            heading = title = label
-            subtitle = "A daily reminder" if kind == "quote" else "Over to you"
+    for heading, body, closing in captions(kind, target):
         text = f"{heading}\n\n{body}\n\n{closing}"
         if hashlib.sha256(text.encode()).hexdigest() in state["items"]:
             continue
-        return paired(text, title, subtitle, kind, visual_index, folder, recent)
+        title = target if kind == "goal" else heading
+        return paired(text, title, SUBTITLES[kind], kind, visual_index, folder, recent)
+    return []
+
+
+def captions(kind, target):
+    bank = Path(__file__).parent / "content" / "captions.json"
+    goal = f"Road to {target} verified followers 🎯"
+    for mode, label, body, closing in json.loads(bank.read_text(encoding="utf-8")):
+        if mode == kind:
+            yield (goal if kind == "goal" else label), body, closing
+
     # Keep three short lines even after exhausting the primary bank.
     if kind == "goal":
-        labels = ["Road to " + target + " verified followers 🎯", "Goal: " + target + " verified followers 🎯"]
+        labels = [goal, f"Goal: {target} verified followers 🎯"]
     elif kind == "quote":
         labels = ["New Day", "Stay Strong", "Keep Moving", "Fresh Start"]
     else:
@@ -47,13 +51,7 @@ def options(state, cfg, folder, recent):
     bodies = QUESTIONS if kind == "question" else LINES
     endings = ["One Line 💬", "Tell Me More 👋", "Let’s Talk ☕", "Over to You 🎤"] if kind == "question" else CLOSERS
     for line, ending, heading in product(bodies, endings, labels):
-        text = f"{heading}\n\n{line}\n\n{ending}"
-        if hashlib.sha256(text.encode()).hexdigest() in state["items"]:
-            continue
-        title = target if kind == "goal" else heading
-        subtitle = dict(goal="Verified Followers", quote="A daily reminder", question="Over to you")[kind]
-        return paired(text, title, subtitle, kind, cfg.get("style_offset", 0) + n, folder, recent)
-    return []
+        yield heading, line, ending
 
 
 def paired(text, title, subtitle, kind, n, folder, recent):
@@ -71,11 +69,8 @@ def paired(text, title, subtitle, kind, n, folder, recent):
 
 
 def poster(path, title, subtitle, kind):
-    # The original card-{color}-{hash}.png filenames remain replayable.
-    _, style, variant, *_ = path.name.split("-")
-    if style.isdigit():
-        render(path, title, subtitle, kind, int(style))
-    elif style == "metal":
+    _, style, variant, _ = path.name.split("-")
+    if style == "metal":
         render(path, title, subtitle, kind, int(variant) % len(COLORS))
     else:
         styles.draw_card(path, title, subtitle, kind, style, int(variant))
@@ -126,5 +121,4 @@ def restore(item, folder):
     heading = item["text"].splitlines()[0]
     kind = item["file"]
     title = heading.split()[-4] if kind == "goal" else heading
-    subtitle = dict(goal="Verified Followers", quote="A daily reminder", question="Over to you")[kind]
-    poster(path, title, subtitle, kind)
+    poster(path, title, SUBTITLES[kind], kind)

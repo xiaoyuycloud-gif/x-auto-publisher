@@ -144,7 +144,7 @@ class BufferRateLimitError(RuntimeError):
 
 def initial():
     return {"items": {}, "next_at": 0, "pause": "", "pause_until": 0,
-            "organization_id": "", "api_rate": {}, "requests": []}
+            "organization_id": "", "api_rate": {}}
 
 
 def due(state, config, now):
@@ -401,18 +401,19 @@ def main():
         if mode == "send" and item["status"] == "uncertain" and item.get("attempt_id") == attempt_id:
             if state["pause"] or count_month(state, month) >= cfg["monthly_success_limit"]:
                 return
+            text = item["text"]
+            if digest(text.encode()) != key:
+                state["pause"] = "reserved content changed"
+                break
             if item["file"] in ("goal", "quote", "question"):
                 import mixed
                 mixed.restore(item, INBOX)
-                blocks = [item["text"]]
             elif item["file"] == "posts.txt":
-                blocks = split_posts((INBOX / "posts.txt").read_text(encoding="utf-8-sig"))
+                if text not in split_posts((INBOX / "posts.txt").read_text(encoding="utf-8-sig")):
+                    state["pause"] = "reserved content changed"
+                    break
             else:
                 state["pause"] = "Legacy reservation requires review"
-                break
-            text = item["text"]
-            if text not in blocks or digest(text.encode()) != key:
-                state["pause"] = "reserved content changed"
                 break
             if [digest((INBOX / name).read_bytes()) for name in item["images"]] != item["image_hashes"]:
                 state["pause"] = "reserved image changed"

@@ -80,9 +80,9 @@ class MixedTest(unittest.TestCase):
                     image.verify()
                 self.assertLess(path.stat().st_size, 5000000)
 
-    def test_old_card_replay(self):
+    def test_metal_palette_replay(self):
         with tempfile.TemporaryDirectory() as d:
-            path = Path(d) / 'card-2-legacy.png'
+            path = Path(d) / 'card-metal-2-test.png'
             mixed.render(path, 'Stay curious', 'A daily reminder', 'quote', 2)
             expected = p.digest(path.read_bytes())
             path.unlink()
