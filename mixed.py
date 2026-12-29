@@ -1,5 +1,6 @@
 """Generate a paired caption and poster for each turn in the rotation."""
 import styles
+import art_cards
 import colorsys
 import re
 import random
@@ -90,13 +91,11 @@ def captions(kind, target, start=0):
 
 def paired(text, title, subtitle, kind, n, folder, recent):
     key = hashlib.sha256(text.encode()).hexdigest()
-    # Keep the original eight visual styles and deterministic replay; only
-    # the contents of their cards change to the numeric follower goal.
-    for i in range(len(styles.STYLES) * 8):
-        index = n + i
-        style = styles.STYLES[index % len(styles.STYLES)]
-        variant = index // len(styles.STYLES)
-        path = folder / f"card-num_{style}-{variant}-{key}.png"
+    # Approved clean artistic layout with varied metal, color and fonts.
+    # The variant is persisted in the filename for deterministic replay.
+    for i in range(len(art_cards.SCHEMES) * 8):
+        variant = n + i
+        path = folder / f"card-art-{variant}-{key}.png"
         poster(path, title, subtitle, kind)
         h = hashlib.sha256(path.read_bytes()).hexdigest()
         if h not in recent:
@@ -152,7 +151,9 @@ def render_number(path, title, subtitle, variant):
 
 def poster(path, title, subtitle, kind):
     _, style, variant, _ = path.name.split("-")
-    if style.startswith("num_"):
+    if style == "art":
+        art_cards.render(path, title, subtitle, int(variant))
+    elif style.startswith("num_"):
         original = style.removeprefix("num_")
         if original == "metal":
             render(path, title, subtitle, "goal", int(variant) % len(COLORS), number_only=True)
@@ -211,7 +212,7 @@ def restore(item, folder):
         return
     heading = item["text"].splitlines()[0]
     kind = item["file"]
-    if name.startswith(("card-number-", "card-num_")):
+    if name.startswith(("card-number-", "card-num_", "card-art-")):
         match = re.search(r"[0-9][0-9,]*", heading)
         if not match:
             raise ValueError("Numeric goal missing from reserved caption")
