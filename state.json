@@ -141,7 +141,7 @@
       "month": "2026-12"
     },
     "acb4f02c2bbdb3f7fba5c88044308ec61ec6622a2647d7a8b35c46d65eabf615": {
-      "status": "uncertain",
+      "status": "sent",
       "file": "quote",
       "text": "+1990 verified followers 🎯🚀\n\nGo First 🦋\n\nAim High, Keep Going 🔥",
       "images": [
@@ -151,25 +151,25 @@
         "256dcedbafbcfc45e3c23d973745b1b849f332b20720c09e56732746e4494a21"
       ],
       "attempts": 0,
-      "attempt_id": "52596635026:1",
-      "submission_started_at": 1798572540
+      "buffer_id": "6b3409ff83506ddadde323f3",
+      "month": "2026-12"
     }
   },
-  "next_at": 1798576318,
+  "next_at": 1798576444.961,
   "pause": "",
   "requests": [],
   "organization_id": "6b31ed8f27f9b66c1beaf664",
   "api_rate": {
     "remaining": {
       "15m": 149,
-      "24h": 594,
-      "30d": 957
+      "24h": 593,
+      "30d": 956
     },
     "reset_in": {
       "15m": 900,
-      "24h": 60066,
-      "30d": 2458285
+      "24h": 56043,
+      "30d": 2454262
     },
-    "observed_at": 1798568519
+    "observed_at": 1798572542
   }
 }
