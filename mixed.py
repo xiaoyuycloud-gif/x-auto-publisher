@@ -59,11 +59,13 @@ def captions(kind, target):
 
 def paired(text, title, subtitle, kind, n, folder, recent):
     key = hashlib.sha256(text.encode()).hexdigest()
-    # Stable variant and filename allow an interrupted reservation to replay
-    # byte-for-byte. Color changes without changing the two-line layout.
-    for i in range(128):
-        variant = n + i
-        path = folder / f"card-number-{variant}-{key}.png"
+    # Keep the original eight visual styles and deterministic replay; only
+    # the contents of their cards change to the numeric follower goal.
+    for i in range(len(styles.STYLES) * 8):
+        index = n + i
+        style = styles.STYLES[index % len(styles.STYLES)]
+        variant = index // len(styles.STYLES)
+        path = folder / f"card-num_{style}-{variant}-{key}.png"
         poster(path, title, subtitle, kind)
         h = hashlib.sha256(path.read_bytes()).hexdigest()
         if h not in recent:
@@ -119,7 +121,13 @@ def render_number(path, title, subtitle, variant):
 
 def poster(path, title, subtitle, kind):
     _, style, variant, _ = path.name.split("-")
-    if style == "number":
+    if style.startswith("num_"):
+        original = style.removeprefix("num_")
+        if original == "metal":
+            render(path, title, subtitle, "goal", int(variant) % len(COLORS), number_only=True)
+        else:
+            styles.draw_card(path, title, subtitle, kind, original, int(variant), number_only=True)
+    elif style == "number":
         render_number(path, title, subtitle, int(variant))
     elif style == "metal":
         render(path, title, subtitle, kind, int(variant) % len(COLORS))
@@ -127,7 +135,7 @@ def poster(path, title, subtitle, kind):
         styles.draw_card(path, title, subtitle, kind, style, int(variant))
 
 
-def render(path, title, subtitle, kind, color):
+def render(path, title, subtitle, kind, color, number_only=False):
     bg = ImageOps.colorize(Image.radial_gradient('L').resize((1200,1200)),
                            '#fff6e9', COLORS[color])
     draw = ImageDraw.Draw(bg)
@@ -135,8 +143,9 @@ def render(path, title, subtitle, kind, color):
         return ImageFont.truetype('DejaVuSerif-Bold.ttf' if bold else 'DejaVuSerif.ttf', size)
     def centered(y, text, size):
         draw.text((600,y),text,font=font(size),anchor='mm',fill='#272633')
-    centered(230, {'goal':'R O A D   T O','quote':'D A I L Y   N O T E',
-                   'question':'C O M M U N I T Y'}[kind], 38)
+    if not number_only:
+        centered(230, {'goal':'R O A D   T O','quote':'D A I L Y   N O T E',
+                       'question':'C O M M U N I T Y'}[kind], 38)
     f = font(400, True)
     f = font(min(340, int(400*1010/f.getlength(title))), True)
     mask = Image.new('L',bg.size)
@@ -171,7 +180,7 @@ def restore(item, folder):
         return
     heading = item["text"].splitlines()[0]
     kind = item["file"]
-    if name.startswith("card-number-"):
+    if name.startswith(("card-number-", "card-num_")):
         match = re.search(r"[0-9][0-9,]*", heading)
         if not match:
             raise ValueError("Numeric goal missing from reserved caption")
