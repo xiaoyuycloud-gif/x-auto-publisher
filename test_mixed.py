@@ -9,10 +9,10 @@ class MixedTest(unittest.TestCase):
     def test_clock(self):
         state = p.initial()
         cfg = p.load(p.CONFIG, {})
-        for minutes in (70, 90):
+        for minutes in (55, 65):
             with patch.object(p.random, 'randint', return_value=minutes) as draw:
                 p.confirmed(state, cfg, '1970-01-01T00:01:00Z')
-                draw.assert_called_once_with(70, 90)
+                draw.assert_called_once_with(55, 65)
                 self.assertEqual(state["next_at"], 60+minutes*60)
 
     def test_rotation(self):
