@@ -3,3 +3,4 @@ __pycache__/
 *.tmp
 .env
 repository/
+content/card-*.png

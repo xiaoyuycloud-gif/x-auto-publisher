@@ -224,6 +224,19 @@ def ensure_quota(api, state, now):
     return True
 
 
+def available(state, cfg):
+    if cfg.get("mixed"):
+        import mixed
+        return mixed.options(state, cfg, INBOX, recent_image_hashes(state))
+    return candidates(state)
+
+
+def confirmed(state, cfg, sent_at):
+    from datetime import datetime
+    stamp = datetime.fromisoformat(sent_at.replace("Z", "+00:00")).timestamp()
+    state["next_at"] = next_time(cfg, stamp)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", choices=["check", "reserve", "preflight", "mark-send", "send", "reconcile", "test", "pause"])
@@ -237,14 +250,14 @@ def main():
         save(state_path, state)
         return
     if mode == "test":
-        assert cfg["interval_min_minutes"] == 85
-        assert cfg["interval_max_minutes"] == 108
+        assert cfg["interval_min_minutes"] == 70
+        assert cfg["interval_max_minutes"] == 90
         assert not due(initial(), {"posting_enabled": False}, 100)
         assert count_month(initial(), "2026-12") == 0
         print("Basic checks passed")
         return
     if mode == "check":
-        print(f"Validated {len(candidates(state))} unused content files")
+        print(f"Validated {len(available(state, cfg))} unused content files")
         return
     now = int(time.time())
     month = time.strftime("%Y-%m", time.gmtime(now))
@@ -266,7 +279,7 @@ def main():
             cleared_pause = True
         if state["pause"] == "content exhausted":
             try:
-                if candidates(state):
+                if available(state, cfg):
                     state["pause"] = ""
                     cleared_pause = True
             except (ValueError, OSError, json.JSONDecodeError):
@@ -300,7 +313,7 @@ def main():
                     state["next_at"] = next_time(cfg, now)
                     save(state_path, state)
                     return
-                options = candidates(state)
+                options = available(state, cfg)
                 if not options:
                     state["pause"] = "content exhausted"
                 else:
@@ -377,6 +390,7 @@ def main():
             if post and post["status"] == "sent" and post.get("sentAt"):
                 item["status"] = "sent"
                 item["month"] = post["sentAt"][:7]
+                confirmed(state, cfg, post["sentAt"])
             elif post and post["status"] == "error":
                 item["status"] = "failed"
                 state["pause"] = "Buffer publication failed; review before retry"
@@ -387,10 +401,15 @@ def main():
         if mode == "send" and item["status"] == "uncertain" and item.get("attempt_id") == attempt_id:
             if state["pause"] or count_month(state, month) >= cfg["monthly_success_limit"]:
                 return
-            if item["file"] != "posts.txt":
+            if item["file"] in ("goal", "quote", "question"):
+                import mixed
+                mixed.restore(item, INBOX)
+                blocks = [item["text"]]
+            elif item["file"] == "posts.txt":
+                blocks = split_posts((INBOX / "posts.txt").read_text(encoding="utf-8-sig"))
+            else:
                 state["pause"] = "Legacy reservation requires review"
                 break
-            blocks = split_posts((INBOX / "posts.txt").read_text(encoding="utf-8-sig"))
             text = item["text"]
             if text not in blocks or digest(text.encode()) != key:
                 state["pause"] = "reserved content changed"
@@ -421,6 +440,7 @@ def main():
                 if post.get("status") == "sent" and post.get("sentAt"):
                     item["status"] = "sent"
                     item["month"] = post["sentAt"][:7]
+                    confirmed(state, cfg, post["sentAt"])
                 else:
                     item["status"] = "queued"
                     state["next_poll_at"] = now + 900

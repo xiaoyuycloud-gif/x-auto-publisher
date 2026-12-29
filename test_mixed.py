@@ -1,0 +1,87 @@
+from pathlib import Path
+import unittest
+import tempfile
+from unittest.mock import patch
+import mixed
+import publisher as p
+
+class MixedTest(unittest.TestCase):
+    def test_clock(self):
+        state = p.initial()
+        cfg = p.load(p.CONFIG, {})
+        for minutes in (70, 90):
+            with patch.object(p.random, 'randint', return_value=minutes) as draw:
+                p.confirmed(state, cfg, '1970-01-01T00:01:00Z')
+                draw.assert_called_once_with(70, 90)
+                self.assertEqual(state["next_at"], 60+minutes*60)
+
+    def test_rotation(self):
+        state = p.initial()
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d)
+            for kind in mixed.KINDS * 4:
+                recent = p.recent_image_hashes(state)
+                key, text, images, mode = mixed.options(state, {"goal":3000}, folder, recent)[0]
+                self.assertEqual(kind, mode)
+                self.assertNotIn(key, state["items"])
+                self.assertEqual(len(text.split('\n\n')), 3)
+                if kind == 'goal':
+                    self.assertIn('Road to 3,000', text)
+                path, h = images[0]
+                self.assertNotIn(h, recent)
+                self.assertLess(path.stat().st_size, 5000000)
+                item = dict(file=mode, text=text, images=[path.name], image_hashes=[h], status="sent")
+                state["items"][key] = item
+                path.unlink()
+                mixed.restore(item, folder)
+                self.assertEqual(p.digest(path.read_bytes()), h)
+
+    def test_entire_bank_and_fallback(self):
+        import json
+        bank = json.loads((Path(mixed.__file__).parent/'content/captions.json').read_text())
+        self.assertEqual(len(bank), 1000)
+        self.assertEqual(len({r[2].casefold() for r in bank}), 1000)
+        state = p.initial()
+        with patch.object(mixed, "paired", side_effect=lambda text, *a: text):
+            for i in range(1003):
+                mode = mixed.KINDS[i % 3]
+                text = mixed.options(state, {"goal":3000}, None, set())
+                if i < 1000:
+                    self.assertEqual(bank[i][0], mode)
+                    self.assertEqual(text.splitlines()[2], bank[i][2])
+                else:
+                    self.assertNotIn(text.splitlines()[2], [r[2] for r in bank])
+                self.assertLessEqual(len(text.encode('utf-16-le'))//2, 280)
+                key = p.digest(text.encode())
+                self.assertNotIn(key, state["items"])
+                state["items"][key] = {"file":mode, "status":"sent"}
+
+    def test_style_cycle(self):
+        import styles
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as d:
+            seen = set()
+            for n in range(24):
+                kind = mixed.KINDS[n % 3]
+                title = "3,000" if kind == "goal" else "Time well spent"
+                subtitle = dict(goal="Verified Followers", quote="A daily reminder", question="Over to you")[kind]
+                text = "Road to 3,000 verified followers 🎯" if kind=="goal" else title
+                _, _, images, _ = mixed.paired(text,title,subtitle,kind,n,Path(d),seen)[0]
+                path, digest = images[0]
+                self.assertEqual(path.name.split("-")[1], styles.STYLES[n%8])
+                self.assertNotIn(digest, seen)
+                seen.add(digest)
+                with Image.open(path) as image:
+                    self.assertEqual(image.size,(1200,1200))
+                    self.assertEqual(image.format,'PNG')
+                    image.verify()
+                self.assertLess(path.stat().st_size, 5000000)
+
+    def test_old_card_replay(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'card-2-legacy.png'
+            mixed.render(path, 'Stay curious', 'A daily reminder', 'quote', 2)
+            expected = p.digest(path.read_bytes())
+            path.unlink()
+            mixed.restore(dict(images=[path.name], text='Stay curious', file='quote'),Path(d))
+            self.assertEqual(p.digest(path.read_bytes()), expected)
