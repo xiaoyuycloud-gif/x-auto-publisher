@@ -2,6 +2,7 @@
 import styles
 import art_cards
 import dashboard_cards
+import rewards_mock
 import colorsys
 import re
 import random
@@ -29,7 +30,18 @@ def options(state, cfg, folder, recent):
             for v in state['items'].values())
     kind = KINDS[n % len(KINDS)]
     visual_index = n + cfg.get("style_offset", 0)
-    if cfg.get("dashboard_cards", False) and visual_index % 4 == 0:
+    if cfg.get("rewards_mock_cards", False):
+        visual = rotation_style(n, cfg.get("style_offset", 0),
+                                dashboard=cfg.get("dashboard_cards", False))
+        if visual == "rewards":
+            result = rewards_options(state, kind, n * 100 + cfg.get("style_offset",0) % 100, folder, recent)
+            if result:
+                return result
+        elif visual == "dashboard":
+            result = dashboard_options(state, kind, n * 100 + cfg.get("style_offset",0) % 100, folder, recent, step=100)
+            if result:
+                return result
+    elif cfg.get("dashboard_cards", False) and visual_index % 4 == 0:
         result = dashboard_options(state, kind, visual_index, folder, recent)
         if result:
             return result
@@ -42,9 +54,39 @@ def options(state, cfg, folder, recent):
     return []
 
 
-def dashboard_options(state, kind, n, folder, recent):
+def rotation_style(n, offset, dashboard=True):
+    # Shuffle one of each visual per group. The variant is stable for retries,
+    # account-specific and never repeats the immediately previous style.
+    styles = ("art", "dashboard", "rewards") if dashboard else ("art", "rewards")
+    count = len(styles)
+    batch, slot = divmod(n, count)
+    def raw_order(b):
+        result = list(styles)
+        random.Random(f"visual-rotation-v1:{offset}:{b}").shuffle(result)
+        return result
+    order = raw_order(batch)
+    if batch and count == 3 and order[0] == raw_order(batch-1)[-1]:
+        order[0], order[1] = order[1], order[0]
+    return order[slot]
+
+
+def rewards_options(state, kind, n, folder, recent):
+    for variant in range(n, n+12800, 100):
+        text = rewards_mock.caption(variant)
+        key = hashlib.sha256(text.encode()).hexdigest()
+        if key in state["items"]:
+            continue
+        path = folder / f"card-rewards_mock-{variant}-{key}.png"
+        rewards_mock.render(path, variant)
+        h = hashlib.sha256(path.read_bytes()).hexdigest()
+        if h not in recent:
+            return [(key, text, [(path, h)], kind)]
+    return []
+
+
+def dashboard_options(state, kind, n, folder, recent, step=1):
     # One dashboard per four publishing turns; deterministic replay by variant.
-    for variant in range(n, n + 64):
+    for variant in range(n, n + 64 * step, step):
         text = dashboard_cards.caption(variant)
         key = hashlib.sha256(text.encode()).hexdigest()
         if key in state["items"]:
@@ -232,7 +274,10 @@ def restore(item, folder):
         return
     heading = item["text"].splitlines()[0]
     kind = item["file"]
-    if name.startswith(("card-dashboard-", "card-dashboard_v2-")):
+    if name.startswith("card-rewards_mock-"):
+        variant = int(name.split("-")[2])
+        rewards_mock.render(path, variant)
+    elif name.startswith(("card-dashboard-", "card-dashboard_v2-")):
         variant = int(name.split("-")[2])
         dashboard_cards.render(path, variant, version=2 if name.startswith("card-dashboard_v2-") else 1)
     elif name.startswith(("card-number-", "card-num_", "card-art-")):
