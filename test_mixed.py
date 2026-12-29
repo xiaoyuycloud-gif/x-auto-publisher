@@ -25,8 +25,8 @@ class MixedTest(unittest.TestCase):
                 self.assertEqual(kind, mode)
                 self.assertNotIn(key, state["items"])
                 self.assertEqual(len(text.split('\n\n')), 3)
-                if kind == 'goal':
-                    self.assertIn('Road to 3,000', text)
+                self.assertIn('3,000 verified followers', text.splitlines()[0])
+                self.assertTrue(images[0][0].name.startswith('card-number-'))
                 path, h = images[0]
                 self.assertNotIn(h, recent)
                 self.assertLess(path.stat().st_size, 5000000)
@@ -53,25 +53,26 @@ class MixedTest(unittest.TestCase):
                     self.assertNotIn(text.splitlines()[2], [r[2] for r in bank])
                 lines = text.split("\n\n")
                 self.assertEqual(len(lines), 3)
+                self.assertIn('3,000 verified followers', lines[0])
                 self.assertTrue(all(1 <= len(line.split()) <= 6 for line in lines))
                 self.assertLessEqual(len(text), 100)
                 key = p.digest(text.encode())
                 self.assertNotIn(key, state["items"])
                 state["items"][key] = {"file":mode, "status":"sent"}
 
-    def test_style_cycle(self):
+    def test_number_card_cycle(self):
         import styles
         from PIL import Image
         with tempfile.TemporaryDirectory() as d:
             seen = set()
             for n in range(24):
                 kind = mixed.KINDS[n % 3]
-                title = "3,000" if kind == "goal" else "Time well spent"
-                subtitle = dict(goal="Verified Followers", quote="A daily reminder", question="Over to you")[kind]
-                text = "Road to 3,000 verified followers 🎯" if kind=="goal" else title
+                title = "3,000"
+                subtitle = "Verified Followers"
+                text = f"Road to 3,000 verified followers 🎯\n\nKeep going! {n}"
                 _, _, images, _ = mixed.paired(text,title,subtitle,kind,n,Path(d),seen)[0]
                 path, digest = images[0]
-                self.assertEqual(path.name.split("-")[1], styles.STYLES[n%8])
+                self.assertEqual(path.name.split("-")[1], "number")
                 self.assertNotIn(digest, seen)
                 seen.add(digest)
                 with Image.open(path) as image:
