@@ -7,5 +7,6 @@
   "organization_id": "",
   "mixed": true,
   "goal": 3000,
-  "style_offset": 3
+  "style_offset": 3,
+  "dashboard_cards": true
 }
