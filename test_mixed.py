@@ -26,7 +26,7 @@ class MixedTest(unittest.TestCase):
                 self.assertNotIn(key, state["items"])
                 self.assertEqual(len(text.split('\n\n')), 3)
                 self.assertIn('3,000 verified followers', text.splitlines()[0])
-                self.assertTrue(images[0][0].name.startswith('card-number-'))
+                self.assertTrue(images[0][0].name.startswith('card-num_'))
                 path, h = images[0]
                 self.assertNotIn(h, recent)
                 self.assertLess(path.stat().st_size, 5000000)
@@ -72,7 +72,7 @@ class MixedTest(unittest.TestCase):
                 text = f"Road to 3,000 verified followers 🎯\n\nKeep going! {n}"
                 _, _, images, _ = mixed.paired(text,title,subtitle,kind,n,Path(d),seen)[0]
                 path, digest = images[0]
-                self.assertEqual(path.name.split("-")[1], "number")
+                self.assertEqual(path.name.split("-")[1], "num_" + styles.STYLES[n % len(styles.STYLES)])
                 self.assertNotIn(digest, seen)
                 seen.add(digest)
                 with Image.open(path) as image:
@@ -88,4 +88,13 @@ class MixedTest(unittest.TestCase):
             expected = p.digest(path.read_bytes())
             path.unlink()
             mixed.restore(dict(images=[path.name], text='Stay curious', file='quote'),Path(d))
+            self.assertEqual(p.digest(path.read_bytes()), expected)
+
+    def test_previous_number_replay(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "card-number-5-test.png"
+            mixed.render_number(path, "3,000", "Verified Followers", 5)
+            expected = p.digest(path.read_bytes())
+            path.unlink()
+            mixed.restore(dict(images=[path.name], text="Goal: 3,000 verified followers 🎯", file="quote"),Path(d))
             self.assertEqual(p.digest(path.read_bytes()), expected)
