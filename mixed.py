@@ -1,5 +1,7 @@
 """Generate a paired caption and poster for each turn in the rotation."""
 import styles
+import colorsys
+import re
 import hashlib
 import json
 from pathlib import Path
@@ -29,25 +31,26 @@ def options(state, cfg, folder, recent):
         text = f"{heading}\n\n{body}\n\n{closing}"
         if hashlib.sha256(text.encode()).hexdigest() in state["items"]:
             continue
-        title = target if kind == "goal" else heading
-        return paired(text, title, SUBTITLES[kind], kind, visual_index, folder, recent)
+        return paired(text, target, "Verified Followers", kind, visual_index, folder, recent)
     return []
 
 
 def captions(kind, target):
     bank = Path(__file__).parent / "content" / "captions.json"
-    goal = f"Road to {target} verified followers 🎯"
+    # State categories remain for rotation and supply monitoring; every post
+    # now has the same clearly labeled follower goal and matching image.
+    prefix = {"goal": "Road to", "quote": "Goal:", "question": "Next milestone:"}[kind]
+    emojis = ["🎯", "🚀", "💪", "✨", "🔥", "🌱", "🏆", "🌟"]
+    labels = [f"{prefix} {target} verified followers {emoji}" for emoji in emojis]
+    used_pairs = {}
     for mode, label, body, closing in json.loads(bank.read_text(encoding="utf-8")):
         if mode == kind:
-            yield (goal if kind == "goal" else label), body, closing
+            pair = (body, closing)
+            occurrence = used_pairs.get(pair, 0)
+            used_pairs[pair] = occurrence + 1
+            if occurrence < len(labels):
+                yield labels[occurrence], body, closing
 
-    # Keep three short lines even after exhausting the primary bank.
-    if kind == "goal":
-        labels = [goal, f"Goal: {target} verified followers 🎯"]
-    elif kind == "quote":
-        labels = ["New Day", "Stay Strong", "Keep Moving", "Fresh Start"]
-    else:
-        labels = ["Your Turn", "Quick Chat", "Open Mic", "Checking In"]
     bodies = QUESTIONS if kind == "question" else LINES
     endings = ["One Line 💬", "Tell Me More 👋", "Let’s Talk ☕", "Over to You 🎤"] if kind == "question" else CLOSERS
     for line, ending, heading in product(bodies, endings, labels):
@@ -56,11 +59,11 @@ def captions(kind, target):
 
 def paired(text, title, subtitle, kind, n, folder, recent):
     key = hashlib.sha256(text.encode()).hexdigest()
-    for i in range(len(styles.STYLES)):
-        index = n + i
-        style = styles.STYLES[index % len(styles.STYLES)]
-        variant = index // len(styles.STYLES)
-        path = folder / f"card-{style}-{variant}-{key}.png"
+    # Stable variant and filename allow an interrupted reservation to replay
+    # byte-for-byte. Color changes without changing the two-line layout.
+    for i in range(128):
+        variant = n + i
+        path = folder / f"card-number-{variant}-{key}.png"
         poster(path, title, subtitle, kind)
         h = hashlib.sha256(path.read_bytes()).hexdigest()
         if h not in recent:
@@ -68,9 +71,57 @@ def paired(text, title, subtitle, kind, n, folder, recent):
     return []
 
 
+def render_number(path, title, subtitle, variant):
+    size = (1200, 1200)
+    # Steel-blue palette, with deterministic subtle color variations.
+    hue = 0.52 + ((variant * 0.61803398875) % 1.0) * 0.08
+    sat = 0.23 + ((variant * 0.38196601125) % 1.0) * 0.16
+    value = 0.64 + ((variant * 0.14159265359) % 1.0) * 0.14
+    base = tuple(round(x * 255) for x in colorsys.hsv_to_rgb(hue, sat, value))
+    top = tuple(min(255, c + 18) for c in base)
+    bottom = tuple(max(0, c - 13) for c in base)
+    bg = ImageOps.colorize(Image.linear_gradient("L").resize(size), top, bottom)
+    d = ImageDraw.Draw(bg)
+    f = ImageFont.truetype("DejaVuSerif.ttf", 390)
+    f = ImageFont.truetype("DejaVuSerif.ttf", min(390, int(990 * 390 / f.getlength(title))))
+    # Centre the real glyph bounds, not the font's ascender/descender box.
+    left, top_y, right, bottom_y = f.getbbox(title)
+    x = round(600 - (left + right) / 2)
+    y = round(510 - (top_y + bottom_y) / 2)
+    mask = Image.new("L", size)
+    ImageDraw.Draw(mask).text((x + 9, y + 21), title, font=f, fill=255, stroke_width=11)
+    bg.paste("#26353c", mask=mask.filter(ImageFilter.GaussianBlur(15)))
+    for offset, width, color in [(13, 13, "#32444d"), (7, 11, "#657782"),
+                                 (0, 10, "#e6edf1"), (0, 6, "#75848d"),
+                                 (0, 3, "#e1e9f0")]:
+        d.text((x, y + offset), title, font=f, fill=color,
+               stroke_width=width, stroke_fill=color)
+    core = Image.new("L", size)
+    ImageDraw.Draw(core).text((x, y), title, font=f, fill=255)
+    metal = Image.new("RGB", (1, 1200), "#252f37")
+    stops = [(0, "#182129"), (330, "#28343b"), (445, "#657781"),
+             (505, "#28343d"), (610, "#161f26"), (690, "#71818a"), (1200, "#27343b")]
+    for (a, c), (b, e) in zip(stops, stops[1:]):
+        metal.paste(ImageOps.colorize(Image.linear_gradient("L").resize((1, b-a)), c, e), (0, a))
+    bg.paste(metal.resize(size), mask=core)
+    # Fine silver rule, followed by the one subtitle (and a small check icon).
+    d.line((165, 731, 1035, 731), fill="#344650", width=6)
+    d.line((165, 727, 1035, 727), fill="#dce6ed", width=4)
+    subfont = ImageFont.truetype("DejaVuSerif-Bold.ttf", 68)
+    subw = subfont.getlength(subtitle)
+    text_x = (1200 - subw - 74) / 2
+    d.text((text_x, 815), subtitle, font=subfont, anchor="lm", fill="#1c272e")
+    cx, cy, r = int(text_x + subw + 39), 815, 28
+    d.ellipse((cx-r, cy-r, cx+r, cy+r), fill="#1789d4")
+    d.line([(cx-12, cy), (cx-3, cy+9), (cx+15, cy-11)],
+           fill="white", width=6, joint="curve")
+    bg.save(path)
+
 def poster(path, title, subtitle, kind):
     _, style, variant, _ = path.name.split("-")
-    if style == "metal":
+    if style == "number":
+        render_number(path, title, subtitle, int(variant))
+    elif style == "metal":
         render(path, title, subtitle, kind, int(variant) % len(COLORS))
     else:
         styles.draw_card(path, title, subtitle, kind, style, int(variant))
@@ -120,5 +171,11 @@ def restore(item, folder):
         return
     heading = item["text"].splitlines()[0]
     kind = item["file"]
-    title = heading.split()[-4] if kind == "goal" else heading
-    poster(path, title, SUBTITLES[kind], kind)
+    if name.startswith("card-number-"):
+        match = re.search(r"[0-9][0-9,]*", heading)
+        if not match:
+            raise ValueError("Numeric goal missing from reserved caption")
+        poster(path, match.group(), "Verified Followers", kind)
+    else:
+        title = heading.split()[-4] if kind == "goal" else heading
+        poster(path, title, SUBTITLES[kind], kind)
