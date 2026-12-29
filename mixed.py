@@ -2,6 +2,7 @@
 import styles
 import colorsys
 import re
+import random
 import hashlib
 import json
 from pathlib import Path
@@ -26,8 +27,8 @@ def options(state, cfg, folder, recent):
             for v in state['items'].values())
     kind = KINDS[n % len(KINDS)]
     visual_index = n + cfg.get("style_offset", 0)
-    target = f"{int(cfg['goal']):,}"
-    for heading, body, closing in captions(kind, target):
+    target = pick_target(state, n, cfg.get("style_offset", 0))
+    for heading, body, closing in captions(kind, target, n // len(KINDS)):
         text = f"{heading}\n\n{body}\n\n{closing}"
         if hashlib.sha256(text.encode()).hexdigest() in state["items"]:
             continue
@@ -35,25 +36,55 @@ def options(state, cfg, folder, recent):
     return []
 
 
-def captions(kind, target):
+def pick_target(state, n, offset):
+    # Deterministically random for one publish turn so reserve/retry remains
+    # reproducible. Avoid repeating the latest nine targets where possible.
+    recent = set()
+    sent = [v for v in state["items"].values() if v.get("status") == "sent"][-9:]
+    for item in sent:
+        match = re.match(r"^\+(\d+) verified followers", item.get("text", ""))
+        if match:
+            recent.add(int(match.group(1)))
+    eligible = [v for v in range(500, 3001, 10) if v not in recent]
+    rng = random.Random(f"numeric-target-v1:{n}:{offset}")
+    return str(rng.choice(eligible))
+
+
+TARGET_CLOSERS = (
+    "Make It Your Goal 🎯", "Keep Aiming Higher 🚀",
+    "Your Goal Is Within Reach 💪", "Aim High, Keep Going 🔥",
+    "Work Toward It 🌱", "Your Next Milestone Awaits ✨",
+    "Keep Your Goal In Sight 🌟", "One Goal, One Step ⏳",
+    "Set Your Sights Higher 🏆", "Go After Your Goal ⚡",
+    "Keep Chasing Your Goal 💫", "Aim For The Next Milestone 🚀",
+)
+
+
+def captions(kind, target, start=0):
     bank = Path(__file__).parent / "content" / "captions.json"
-    # State categories remain for rotation and supply monitoring; every post
-    # now has the same clearly labeled follower goal and matching image.
-    prefix = {"goal": "Road to", "quote": "Goal:", "question": "Next milestone:"}[kind]
-    emojis = ["🎯", "🚀", "💪", "✨", "🔥", "🌱", "🏆", "🌟"]
-    labels = [f"{prefix} {target} verified followers {emoji}" for emoji in emojis]
-    used_pairs = {}
-    for mode, label, body, closing in json.loads(bank.read_text(encoding="utf-8")):
-        if mode == kind:
-            pair = (body, closing)
-            occurrence = used_pairs.get(pair, 0)
-            used_pairs[pair] = occurrence + 1
-            if occurrence < len(labels):
-                yield labels[occurrence], body, closing
+    # The first line follows the requested plus-number format; the closing
+    # makes clear this is an aspirational target, not a measured count.
+    emojis = ["🎯", "🎯🚀", "🎯💪", "🎯✨", "🎯🔥", "🎯🌱", "🎯🏆", "🎯🌟"]
+    labels = [f"+{target} verified followers {emoji}" for emoji in emojis]
+    rows = [row for row in json.loads(bank.read_text(encoding="utf-8")) if row[0] == kind]
+    def bank_caption(pos, row):
+        _, _, body, closing = row
+        ci = int(hashlib.sha256(closing.encode()).hexdigest()[:8], 16) % len(TARGET_CLOSERS)
+        return labels[pos % len(labels)], body, TARGET_CLOSERS[ci]
+
+    # Advance through the original bank even though each turn has a fresh
+    # number. Otherwise the first body would repeat on every new number.
+    for pos in range(start, len(rows)):
+        yield bank_caption(pos, rows[pos])
 
     bodies = QUESTIONS if kind == "question" else LINES
-    endings = ["One Line 💬", "Tell Me More 👋", "Let’s Talk ☕", "Over to You 🎤"] if kind == "question" else CLOSERS
-    for line, ending, heading in product(bodies, endings, labels):
+    fallback = list(product(bodies, TARGET_CLOSERS, labels))
+    skip = min(max(0, start - len(rows)), len(fallback))
+    for line, ending, heading in fallback[skip:]:
+        yield heading, line, ending
+    for pos, row in enumerate(rows[:start]):
+        yield bank_caption(pos, row)
+    for line, ending, heading in fallback[:skip]:
         yield heading, line, ending
 
 
