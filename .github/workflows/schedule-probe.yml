@@ -1,0 +1,24 @@
+name: Xiaoyu Schedule Probe
+on:
+  schedule:
+    - cron: '2-57/5 * * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/schedule-probe.yml'
+permissions:
+  contents: read
+concurrency:
+  group: xiaoyu-schedule-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Record event without publishing
+        env:
+          TRIGGER: ${{ github.event_name }}
+        run: |
+          printf 'Probe trigger: %s\n' "$TRIGGER"
+          date -u
