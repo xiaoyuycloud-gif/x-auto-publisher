@@ -1,6 +1,7 @@
 """Generate a paired caption and poster for each turn in the rotation."""
 import styles
 import art_cards
+import dashboard_cards
 import colorsys
 import re
 import random
@@ -28,12 +29,31 @@ def options(state, cfg, folder, recent):
             for v in state['items'].values())
     kind = KINDS[n % len(KINDS)]
     visual_index = n + cfg.get("style_offset", 0)
+    if cfg.get("dashboard_cards", False) and visual_index % 4 == 0:
+        result = dashboard_options(state, kind, visual_index, folder, recent)
+        if result:
+            return result
     target = pick_target(state, n, cfg.get("style_offset", 0))
     for heading, body, closing in captions(kind, target, n // len(KINDS)):
         text = f"{heading}\n\n{body}\n\n{closing}"
         if hashlib.sha256(text.encode()).hexdigest() in state["items"]:
             continue
         return paired(text, target, "Verified Followers", kind, visual_index, folder, recent)
+    return []
+
+
+def dashboard_options(state, kind, n, folder, recent):
+    # One dashboard per four publishing turns; deterministic replay by variant.
+    for variant in range(n, n + 64):
+        text = dashboard_cards.caption(variant)
+        key = hashlib.sha256(text.encode()).hexdigest()
+        if key in state["items"]:
+            continue
+        path = folder / f"card-dashboard-{variant}-{key}.png"
+        dashboard_cards.render(path, variant)
+        h = hashlib.sha256(path.read_bytes()).hexdigest()
+        if h not in recent:
+            return [(key, text, [(path, h)], kind)]
     return []
 
 
@@ -212,7 +232,10 @@ def restore(item, folder):
         return
     heading = item["text"].splitlines()[0]
     kind = item["file"]
-    if name.startswith(("card-number-", "card-num_", "card-art-")):
+    if name.startswith("card-dashboard-"):
+        variant = int(name.split("-")[2])
+        dashboard_cards.render(path, variant)
+    elif name.startswith(("card-number-", "card-num_", "card-art-")):
         match = re.search(r"[0-9][0-9,]*", heading)
         if not match:
             raise ValueError("Numeric goal missing from reserved caption")
