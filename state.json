@@ -113,7 +113,7 @@
       "month": "2026-12"
     },
     "f1eae03d9acfe8b5b23b6027fbf625ad8e8201ca6085774e03514bd51b4c74aa": {
-      "status": "reserved",
+      "status": "uncertain",
       "file": "question",
       "text": "+710 verified followers 🎯\n\nWhat Inspires You? 💡\n\nMake It Your Goal 🎯",
       "images": [
@@ -123,7 +123,8 @@
         "39e0961a87a4592d0a66165b04355d717c1228a53e9eb08c342f2baa08d57162"
       ],
       "attempts": 0,
-      "attempt_id": "52573959126:1"
+      "attempt_id": "52573959126:1",
+      "submission_started_at": 1798564974
     }
   },
   "next_at": 1798568632,
