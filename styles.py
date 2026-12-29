@@ -60,9 +60,9 @@ def mountains(d, rng, y, ink, amp):
     d.polygon(pts+[(1200,1200)],ink)
 
 
-def draw_card(path, title, subtitle, kind, style, variant):
+def draw_card(path, title, subtitle, kind, style, variant, number_only=False):
     rng = random.Random(variant)
-    top = dict(goal='ROAD TO',quote='DAILY NOTE',question='COMMUNITY')[kind]
+    top = '' if number_only else dict(goal='ROAD TO',quote='DAILY NOTE',question='COMMUNITY')[kind]
     face = 'Sans-Bold'
     cy = 550
     if style == 'gold':
