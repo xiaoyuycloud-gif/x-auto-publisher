@@ -101,6 +101,18 @@
   "next_at": 1798547103,
   "pause": "",
   "requests": [],
-  "organization_id": "",
-  "api_rate": {}
+  "organization_id": "6b31ed8f27f9b66c1beaf664",
+  "api_rate": {
+    "remaining": {
+      "15m": 148,
+      "24h": 598,
+      "30d": 961
+    },
+    "reset_in": {
+      "15m": 900,
+      "24h": 86400,
+      "30d": 2484619
+    },
+    "observed_at": 1798542185
+  }
 }
