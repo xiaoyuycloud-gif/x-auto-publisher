@@ -35,7 +35,7 @@ def caption(variant):
             f"Aim for {human(vals['verified'])} verified followers\n\n"
             f"{endings[variant % len(endings)]}")
 
-def render(path, variant):
+def render(path, variant, version=1):
     v = values(variant)
     im = Image.new("RGB", SIZE, "#0a0c0f")
     d = ImageDraw.Draw(im)
@@ -57,6 +57,14 @@ def render(path, variant):
     # No heading above the grid. The small footer states these are targets,
     # avoiding a misleading imitation of actual platform analytics.
     w, h, gap, left, top = 546, 250, 25, 40, 23
+    if version == 2:
+        # Put the target status in ordinary card labels, without a footer.
+        labels = ("Verified follower goal", "Active follower goal",
+                  "Impression goal", "Engagement rate goal",
+                  "Interaction goal", "Profile visit goal",
+                  "Reply goal", "Like goal")
+        items = [(labels[i], *entry[1:]) for i, entry in enumerate(items)]
+        w, h, gap, left, top = 548, 270, 24, 40, 24
     for i, (label, num, extra, badge) in enumerate(items):
         x, y = left + (i % 2) * (w + gap), top + (i // 2) * (h + gap)
         d.rounded_rectangle((x, y, x+w, y+h), radius=31,
@@ -74,6 +82,7 @@ def render(path, variant):
         text(x+30,y+125,num,60,bold=True)
         if extra:
             text(x+45+d.textlength(num,font=font(60,True)),y+151,extra,29,fill="#c6c9d1")
-    d.text((600, 1157), "Illustrative goals · not actual analytics",
-           font=font(25), fill="#b6bbc5", anchor="mm")
+    if version == 1:
+        d.text((600, 1157), "Illustrative goals · not actual analytics",
+               font=font(25), fill="#b6bbc5", anchor="mm")
     im.save(path)
