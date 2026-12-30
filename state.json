@@ -335,9 +335,22 @@
       "attempts": 0,
       "buffer_id": "6b34c8d5ea7c68aecb0aa320",
       "month": "2026-12"
+    },
+    "dd901a40ed0629bcc9f4b3949cebc19f070060656ccae3a62f772c0e0997de6f": {
+      "status": "reserved",
+      "file": "goal",
+      "text": "Goal: 13.4M impressions 🎯\n\nAim for 11.1K verified followers\n\nOne Step at a Time ✨",
+      "images": [
+        "card-dashboard_v2-1803-dd901a40ed0629bcc9f4b3949cebc19f070060656ccae3a62f772c0e0997de6f.png"
+      ],
+      "image_hashes": [
+        "60b0ed9b17d4b9db5ecfdf78a7d8bbc19293553583de08c8087ea22f6e4bc52b"
+      ],
+      "attempts": 0,
+      "attempt_id": "52726729374:1"
     }
   },
-  "next_at": 1798624698.933,
+  "next_at": 1798628671,
   "pause": "",
   "requests": [],
   "organization_id": "6b31ed8f27f9b66c1beaf664",
