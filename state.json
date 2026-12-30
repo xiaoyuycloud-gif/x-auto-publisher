@@ -517,9 +517,22 @@
       "attempts": 0,
       "buffer_id": "6b358a3c2d966fc1e3de67b4",
       "month": "2026-12"
+    },
+    "2884709ec99f0abf2db04dd61db67bd03f9739089e6f3297dd0430e5d40e5a9c": {
+      "status": "reserved",
+      "file": "quote",
+      "text": "Mock progress: 481.7K / 500K 🎯\n\nVisualize the goal 💡\n\nStay Focused ⚡",
+      "images": [
+        "card-rewards_mock-3103-2884709ec99f0abf2db04dd61db67bd03f9739089e6f3297dd0430e5d40e5a9c.png"
+      ],
+      "image_hashes": [
+        "ac25bfb4f278c22bdf600c9784f0f9f8dee444f6abdccc02890769f3eac21ede"
+      ],
+      "attempts": 0,
+      "attempt_id": "52865833802:1"
     }
   },
-  "next_at": 1798674749.95,
+  "next_at": 1798678765,
   "pause": "",
   "requests": [],
   "organization_id": "6b31ed8f27f9b66c1beaf664",
