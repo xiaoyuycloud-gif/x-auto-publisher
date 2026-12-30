@@ -421,7 +421,7 @@
       "month": "2026-12"
     },
     "7339ecdc00f671c490c16ee3d0d5caa19e9c9a382cabe71b82735ffd2972996b": {
-      "status": "uncertain",
+      "status": "sent",
       "file": "goal",
       "text": "+1300 verified followers 🎯\n\nStart Small 🏆\n\nMake It Your Goal 🎯",
       "images": [
@@ -431,25 +431,25 @@
         "64387cfc31c72129f94a85440b7bbcff0e3d6d9a9007d8027c00feefdd07318b"
       ],
       "attempts": 0,
-      "attempt_id": "52791642620:1",
-      "submission_started_at": 1798648058
+      "buffer_id": "6b3530fc0ddb17bb3ef3844a",
+      "month": "2026-12"
     }
   },
-  "next_at": 1798651416,
+  "next_at": 1798651421.324,
   "pause": "",
   "requests": [],
   "organization_id": "6b31ed8f27f9b66c1beaf664",
   "api_rate": {
     "remaining": {
       "15m": 149,
-      "24h": 595,
-      "30d": 937
+      "24h": 594,
+      "30d": 936
     },
     "reset_in": {
       "15m": 900,
-      "24h": 70788,
-      "30d": 2382152
+      "24h": 67381,
+      "30d": 2378745
     },
-    "observed_at": 1798644652
+    "observed_at": 1798648059
   }
 }
