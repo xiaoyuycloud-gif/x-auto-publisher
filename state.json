@@ -491,7 +491,7 @@
       "month": "2026-12"
     },
     "460d1cb4665beba56e09ba97e770859e5b7fa9d804acb406d6f9f5faaf319a0d": {
-      "status": "reserved",
+      "status": "uncertain",
       "file": "question",
       "text": "Mock progress: 473.1K / 500K 🎯\n\nPicture the next milestone 🔭\n\nStay Consistent 🌟",
       "images": [
@@ -501,7 +501,8 @@
         "2f5d4ef280477d40243f4368c5b87db8e20566f0613cc41c5250f468293de13b"
       ],
       "attempts": 0,
-      "attempt_id": "52845394728:1"
+      "attempt_id": "52845394728:1",
+      "submission_started_at": 1798666782
     }
   },
   "next_at": 1798670380,
