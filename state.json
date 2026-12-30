@@ -421,7 +421,7 @@
       "month": "2026-12"
     },
     "7339ecdc00f671c490c16ee3d0d5caa19e9c9a382cabe71b82735ffd2972996b": {
-      "status": "reserved",
+      "status": "uncertain",
       "file": "goal",
       "text": "+1300 verified followers 🎯\n\nStart Small 🏆\n\nMake It Your Goal 🎯",
       "images": [
@@ -431,7 +431,8 @@
         "64387cfc31c72129f94a85440b7bbcff0e3d6d9a9007d8027c00feefdd07318b"
       ],
       "attempts": 0,
-      "attempt_id": "52791642620:1"
+      "attempt_id": "52791642620:1",
+      "submission_started_at": 1798648058
     }
   },
   "next_at": 1798651416,
