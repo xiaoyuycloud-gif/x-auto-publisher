@@ -449,7 +449,7 @@
       "month": "2026-12"
     },
     "f8a585737b7f0d0298d039a565a8a2fc01343c1e617e537128d81893529a21b2": {
-      "status": "reserved",
+      "status": "uncertain",
       "file": "question",
       "text": "Mock progress: 469.9K / 500K 🎯\n\nA little closer each day 🌱\n\nKeep Moving 🌱",
       "images": [
@@ -459,7 +459,8 @@
         "46c17dc8e9122634481aba0e229cf6638a8c13adb1fb58921a51e714fc5d2fa0"
       ],
       "attempts": 0,
-      "attempt_id": "52812706205:1"
+      "attempt_id": "52812706205:1",
+      "submission_started_at": 1798655157
     }
   },
   "next_at": 1798658636,
