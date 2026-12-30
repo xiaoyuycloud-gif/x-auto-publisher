@@ -419,9 +419,22 @@
       "attempts": 0,
       "buffer_id": "6b3523ae6fcef7f14c08488b",
       "month": "2026-12"
+    },
+    "7339ecdc00f671c490c16ee3d0d5caa19e9c9a382cabe71b82735ffd2972996b": {
+      "status": "reserved",
+      "file": "goal",
+      "text": "+1300 verified followers 🎯\n\nStart Small 🏆\n\nMake It Your Goal 🎯",
+      "images": [
+        "card-art-27-7339ecdc00f671c490c16ee3d0d5caa19e9c9a382cabe71b82735ffd2972996b.png"
+      ],
+      "image_hashes": [
+        "64387cfc31c72129f94a85440b7bbcff0e3d6d9a9007d8027c00feefdd07318b"
+      ],
+      "attempts": 0,
+      "attempt_id": "52791642620:1"
     }
   },
-  "next_at": 1798647955.301,
+  "next_at": 1798651416,
   "pause": "",
   "requests": [],
   "organization_id": "6b31ed8f27f9b66c1beaf664",
