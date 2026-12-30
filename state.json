@@ -267,7 +267,7 @@
       "month": "2026-12"
     },
     "086f735c21b22bee0780c7f74a1e9aeb3212b49e9d717c472756cd09db31d8df": {
-      "status": "reserved",
+      "status": "uncertain",
       "file": "quote",
       "text": "+2450 verified followers 🎯🔥\n\nAsk Away 💛\n\nYour Next Milestone Awaits ✨",
       "images": [
@@ -277,7 +277,8 @@
         "58504a0797cd58146e40c6d5dc9d91dbceb8b53a518240918be11a2c2fa422a6"
       ],
       "attempts": 0,
-      "attempt_id": "52682819775:1"
+      "attempt_id": "52682819775:1",
+      "submission_started_at": 1798606629
     }
   },
   "next_at": 1798609927,
