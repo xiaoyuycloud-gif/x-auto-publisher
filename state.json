@@ -489,9 +489,22 @@
       "attempts": 0,
       "buffer_id": "6b356ad92d966fc1e3d01976",
       "month": "2026-12"
+    },
+    "460d1cb4665beba56e09ba97e770859e5b7fa9d804acb406d6f9f5faaf319a0d": {
+      "status": "reserved",
+      "file": "question",
+      "text": "Mock progress: 473.1K / 500K 🎯\n\nPicture the next milestone 🔭\n\nStay Consistent 🌟",
+      "images": [
+        "card-rewards_mock-2903-460d1cb4665beba56e09ba97e770859e5b7fa9d804acb406d6f9f5faaf319a0d.png"
+      ],
+      "image_hashes": [
+        "2f5d4ef280477d40243f4368c5b87db8e20566f0613cc41c5250f468293de13b"
+      ],
+      "attempts": 0,
+      "attempt_id": "52845394728:1"
     }
   },
-  "next_at": 1798666654.44,
+  "next_at": 1798670380,
   "pause": "",
   "requests": [],
   "organization_id": "6b31ed8f27f9b66c1beaf664",
