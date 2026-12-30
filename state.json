@@ -463,7 +463,7 @@
       "month": "2026-12"
     },
     "5c715a9d207c251cf620c00d15addba2930a8ebce67011310917fa1387d6bcd8": {
-      "status": "reserved",
+      "status": "uncertain",
       "file": "goal",
       "text": "+2340 verified followers 🎯🚀\n\nPut Your Phone Away ⏳\n\nAim High, Keep Going 🔥",
       "images": [
@@ -473,7 +473,8 @@
         "2b458c8d08d7d7ca7d5ca61441218540167c48b499d139ea9d2d20a46a240d8e"
       ],
       "attempts": 0,
-      "attempt_id": "52823877419:1"
+      "attempt_id": "52823877419:1",
+      "submission_started_at": 1798659022
     }
   },
   "next_at": 1798662860,
