@@ -295,7 +295,7 @@
       "month": "2026-12"
     },
     "b06685b036166284f1b84dde84e362a7c81e742f8ec951256c3631f83a25c5aa": {
-      "status": "uncertain",
+      "status": "sent",
       "file": "goal",
       "text": "+2130 verified followers 🎯🌱\n\nRelax Your Shoulders 🕊️\n\nYour Goal Is Within Reach 💪",
       "images": [
@@ -305,25 +305,25 @@
         "97e979c13e9eea680665a315dd7d4bfecda3bace7850350767465dbca20041ff"
       ],
       "attempts": 0,
-      "attempt_id": "52700083603:1",
-      "submission_started_at": 1798614389
+      "buffer_id": "6b34ad77131484acae5fa85b",
+      "month": "2026-12"
     }
   },
-  "next_at": 1798618048,
+  "next_at": 1798617692.488,
   "pause": "",
   "requests": [],
   "organization_id": "6b31ed8f27f9b66c1beaf664",
   "api_rate": {
     "remaining": {
       "15m": 149,
-      "24h": 583,
-      "30d": 946
+      "24h": 582,
+      "30d": 945
     },
     "reset_in": {
       "15m": 900,
-      "24h": 17982,
-      "30d": 2416201
+      "24h": 14195,
+      "30d": 2412414
     },
-    "observed_at": 1798610603
+    "observed_at": 1798614390
   }
 }
