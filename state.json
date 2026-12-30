@@ -351,7 +351,7 @@
       "month": "2026-12"
     },
     "88e236e65b9493fa0156f340c6dd3ca54454b317f4e6219cdca506a4aee227bd": {
-      "status": "reserved",
+      "status": "uncertain",
       "file": "quote",
       "text": "+1240 verified followers 🎯🏆\n\nPick One Goal ⏳\n\nKeep Your Goal In Sight 🌟",
       "images": [
@@ -361,7 +361,8 @@
         "804d7e6ec504d137b7f608508c9e919daa91c85aafc899794f6422ce24607e29"
       ],
       "attempts": 0,
-      "attempt_id": "52737670220:1"
+      "attempt_id": "52737670220:1",
+      "submission_started_at": 1798629038
     }
   },
   "next_at": 1798632577,
