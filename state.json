@@ -447,9 +447,22 @@
       "attempts": 0,
       "buffer_id": "6b353ebb0ddb17bb3efa5d55",
       "month": "2026-12"
+    },
+    "f8a585737b7f0d0298d039a565a8a2fc01343c1e617e537128d81893529a21b2": {
+      "status": "reserved",
+      "file": "question",
+      "text": "Mock progress: 469.9K / 500K 🎯\n\nA little closer each day 🌱\n\nKeep Moving 🌱",
+      "images": [
+        "card-rewards_mock-2603-f8a585737b7f0d0298d039a565a8a2fc01343c1e617e537128d81893529a21b2.png"
+      ],
+      "image_hashes": [
+        "46c17dc8e9122634481aba0e229cf6638a8c13adb1fb58921a51e714fc5d2fa0"
+      ],
+      "attempts": 0,
+      "attempt_id": "52812706205:1"
     }
   },
-  "next_at": 1798655060.01,
+  "next_at": 1798658636,
   "pause": "",
   "requests": [],
   "organization_id": "6b31ed8f27f9b66c1beaf664",
