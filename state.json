@@ -351,7 +351,7 @@
       "month": "2026-12"
     },
     "88e236e65b9493fa0156f340c6dd3ca54454b317f4e6219cdca506a4aee227bd": {
-      "status": "uncertain",
+      "status": "sent",
       "file": "quote",
       "text": "+1240 verified followers 🎯🏆\n\nPick One Goal ⏳\n\nKeep Your Goal In Sight 🌟",
       "images": [
@@ -361,25 +361,25 @@
         "804d7e6ec504d137b7f608508c9e919daa91c85aafc899794f6422ce24607e29"
       ],
       "attempts": 0,
-      "attempt_id": "52737670220:1",
-      "submission_started_at": 1798629038
+      "buffer_id": "6b34e6b1897ea2906673b068",
+      "month": "2026-12"
     }
   },
-  "next_at": 1798632577,
+  "next_at": 1798632761.954,
   "pause": "",
   "requests": [],
   "organization_id": "6b31ed8f27f9b66c1beaf664",
   "api_rate": {
     "remaining": {
       "15m": 149,
-      "24h": 579,
-      "30d": 942
+      "24h": 599,
+      "30d": 941
     },
     "reset_in": {
       "15m": 900,
-      "24h": 3631,
-      "30d": 2401850
+      "24h": 86400,
+      "30d": 2397765
     },
-    "observed_at": 1798624954
+    "observed_at": 1798629040
   }
 }
