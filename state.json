@@ -239,7 +239,7 @@
       "month": "2026-12"
     },
     "554188076b0e3bd4cf66148dd359eeab421ecb579850311a1baa036da2491ad2": {
-      "status": "uncertain",
+      "status": "sent",
       "file": "question",
       "text": "+950 verified followers 🎯✨\n\nMorning or Night? 📚\n\nKeep Your Goal In Sight 🌟",
       "images": [
@@ -249,25 +249,25 @@
         "0b24809b17cca6418d87939b14fe445d33b57a647b42e4c7ac9203d3a03d7470"
       ],
       "attempts": 0,
-      "attempt_id": "52666810945:1",
-      "submission_started_at": 1798599387
+      "buffer_id": "6b3472def825697b228edc5a",
+      "month": "2026-12"
     }
   },
-  "next_at": 1798603165,
+  "next_at": 1798603111.164,
   "pause": "",
   "requests": [],
   "organization_id": "6b31ed8f27f9b66c1beaf664",
   "api_rate": {
     "remaining": {
       "15m": 149,
-      "24h": 587,
-      "30d": 950
+      "24h": 586,
+      "30d": 949
     },
     "reset_in": {
       "15m": 900,
-      "24h": 33255,
-      "30d": 2431474
+      "24h": 29197,
+      "30d": 2427415
     },
-    "observed_at": 1798595330
+    "observed_at": 1798599388
   }
 }
