@@ -295,7 +295,7 @@
       "month": "2026-12"
     },
     "b06685b036166284f1b84dde84e362a7c81e742f8ec951256c3631f83a25c5aa": {
-      "status": "reserved",
+      "status": "uncertain",
       "file": "goal",
       "text": "+2130 verified followers 🎯🌱\n\nRelax Your Shoulders 🕊️\n\nYour Goal Is Within Reach 💪",
       "images": [
@@ -305,7 +305,8 @@
         "97e979c13e9eea680665a315dd7d4bfecda3bace7850350767465dbca20041ff"
       ],
       "attempts": 0,
-      "attempt_id": "52700083603:1"
+      "attempt_id": "52700083603:1",
+      "submission_started_at": 1798614389
     }
   },
   "next_at": 1798618048,
