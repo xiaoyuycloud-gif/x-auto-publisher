@@ -253,7 +253,7 @@
       "month": "2026-12"
     },
     "41e9a24e55c672c9c4b67688a5093a86a62be56f530c72da586b5546c6bc08f9": {
-      "status": "reserved",
+      "status": "uncertain",
       "file": "goal",
       "text": "Mock progress: 466.8K / 500K 🎯\n\nPicture the next milestone 🔭\n\nKeep Building 🚀",
       "images": [
@@ -263,7 +263,8 @@
         "9fffc1085307b0898c0ef78f02d39abff78c1879b8049094d2f6b81551992dcf"
       ],
       "attempts": 0,
-      "attempt_id": "52675414648:1"
+      "attempt_id": "52675414648:1",
+      "submission_started_at": 1798603229
     }
   },
   "next_at": 1798606708,
