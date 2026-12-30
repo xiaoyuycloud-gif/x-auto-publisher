@@ -379,7 +379,7 @@
       "month": "2026-12"
     },
     "abcfca85f8f57bd7bbe882ab5863b7a2742186fcd247650a22b2397f256feeb8": {
-      "status": "uncertain",
+      "status": "sent",
       "file": "goal",
       "text": "+770 verified followers 🎯🌟\n\nSay Hello ✨\n\nSet Your Sights Higher 🏆",
       "images": [
@@ -389,25 +389,25 @@
         "a71a09d00790e13bb0880caf5ddd4d608491dcefe589e1b41ce74d3c68ef1e7c"
       ],
       "attempts": 0,
-      "attempt_id": "52758134457:1",
-      "submission_started_at": 1798636698
+      "buffer_id": "6b35049d2d966fc1e39ea1b8",
+      "month": "2026-12"
     }
   },
-  "next_at": 1798640476,
+  "next_at": 1798640482.603,
   "pause": "",
   "requests": [],
   "organization_id": "6b31ed8f27f9b66c1beaf664",
   "api_rate": {
     "remaining": {
       "15m": 149,
-      "24h": 598,
-      "30d": 940
+      "24h": 597,
+      "30d": 939
     },
     "reset_in": {
       "15m": 900,
-      "24h": 82532,
-      "30d": 2393896
+      "24h": 78740,
+      "30d": 2390104
     },
-    "observed_at": 1798632908
+    "observed_at": 1798636700
   }
 }
