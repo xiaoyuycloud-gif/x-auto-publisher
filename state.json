@@ -491,7 +491,7 @@
       "month": "2026-12"
     },
     "460d1cb4665beba56e09ba97e770859e5b7fa9d804acb406d6f9f5faaf319a0d": {
-      "status": "uncertain",
+      "status": "sent",
       "file": "question",
       "text": "Mock progress: 473.1K / 500K 🎯\n\nPicture the next milestone 🔭\n\nStay Consistent 🌟",
       "images": [
@@ -501,25 +501,25 @@
         "2f5d4ef280477d40243f4368c5b87db8e20566f0613cc41c5250f468293de13b"
       ],
       "attempts": 0,
-      "attempt_id": "52845394728:1",
-      "submission_started_at": 1798666782
+      "buffer_id": "6b357a20066df54c82ba3683",
+      "month": "2026-12"
     }
   },
-  "next_at": 1798670380,
+  "next_at": 1798670685.365,
   "pause": "",
   "requests": [],
   "organization_id": "6b31ed8f27f9b66c1beaf664",
   "api_rate": {
     "remaining": {
       "15m": 149,
-      "24h": 590,
-      "30d": 932
+      "24h": 589,
+      "30d": 931
     },
     "reset_in": {
       "15m": 900,
-      "24h": 52568,
-      "30d": 2363932
+      "24h": 48657,
+      "30d": 2360021
     },
-    "observed_at": 1798662872
+    "observed_at": 1798666783
   }
 }
