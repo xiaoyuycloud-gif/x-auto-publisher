@@ -377,9 +377,22 @@
       "attempts": 0,
       "buffer_id": "6b34f5cd2d966fc1e397341d",
       "month": "2026-12"
+    },
+    "abcfca85f8f57bd7bbe882ab5863b7a2742186fcd247650a22b2397f256feeb8": {
+      "status": "reserved",
+      "file": "goal",
+      "text": "+770 verified followers 🎯🌟\n\nSay Hello ✨\n\nSet Your Sights Higher 🏆",
+      "images": [
+        "card-art-24-abcfca85f8f57bd7bbe882ab5863b7a2742186fcd247650a22b2397f256feeb8.png"
+      ],
+      "image_hashes": [
+        "a71a09d00790e13bb0880caf5ddd4d608491dcefe589e1b41ce74d3c68ef1e7c"
+      ],
+      "attempts": 0,
+      "attempt_id": "52758134457:1"
     }
   },
-  "next_at": 1798636570.793,
+  "next_at": 1798640476,
   "pause": "",
   "requests": [],
   "organization_id": "6b31ed8f27f9b66c1beaf664",
