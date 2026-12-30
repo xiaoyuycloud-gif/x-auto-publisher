@@ -379,7 +379,7 @@
       "month": "2026-12"
     },
     "abcfca85f8f57bd7bbe882ab5863b7a2742186fcd247650a22b2397f256feeb8": {
-      "status": "reserved",
+      "status": "uncertain",
       "file": "goal",
       "text": "+770 verified followers 🎯🌟\n\nSay Hello ✨\n\nSet Your Sights Higher 🏆",
       "images": [
@@ -389,7 +389,8 @@
         "a71a09d00790e13bb0880caf5ddd4d608491dcefe589e1b41ce74d3c68ef1e7c"
       ],
       "attempts": 0,
-      "attempt_id": "52758134457:1"
+      "attempt_id": "52758134457:1",
+      "submission_started_at": 1798636698
     }
   },
   "next_at": 1798640476,
