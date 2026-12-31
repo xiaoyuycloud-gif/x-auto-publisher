@@ -589,7 +589,7 @@
       "month": "2026-12"
     },
     "0e8c90d5185ce897dab76bb26d17a3c0f158fc89d5482da34fbc1da3eca4aabf": {
-      "status": "reserved",
+      "status": "uncertain",
       "file": "goal",
       "text": "+740 verified followers 🎯🔥\n\nTake a Chance 🔥\n\nSet Your Sights Higher 🏆",
       "images": [
@@ -599,7 +599,8 @@
         "9368bf7e4e9e75fc30aabce5437c1028db7b78d1510990d8a86ace2c8e954162"
       ],
       "attempts": 0,
-      "attempt_id": "52906519151:1"
+      "attempt_id": "52906519151:1",
+      "submission_started_at": 1798693825
     }
   },
   "next_at": 1798697124,
