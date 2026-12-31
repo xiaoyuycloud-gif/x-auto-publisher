@@ -1,5 +1,5 @@
 {
-  "posting_enabled": true,
+  "posting_enabled": false,
   "interval_min_minutes": 55,
   "interval_max_minutes": 65,
   "monthly_success_limit": 1000,
