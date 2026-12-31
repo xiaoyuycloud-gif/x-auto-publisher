@@ -587,9 +587,22 @@
       "attempts": 0,
       "buffer_id": "6b35d46cbb0f54f22da94151",
       "month": "2026-12"
+    },
+    "0e8c90d5185ce897dab76bb26d17a3c0f158fc89d5482da34fbc1da3eca4aabf": {
+      "status": "reserved",
+      "file": "goal",
+      "text": "+740 verified followers 🎯🔥\n\nTake a Chance 🔥\n\nSet Your Sights Higher 🏆",
+      "images": [
+        "card-art-39-0e8c90d5185ce897dab76bb26d17a3c0f158fc89d5482da34fbc1da3eca4aabf.png"
+      ],
+      "image_hashes": [
+        "9368bf7e4e9e75fc30aabce5437c1028db7b78d1510990d8a86ace2c8e954162"
+      ],
+      "attempts": 0,
+      "attempt_id": "52906519151:1"
     }
   },
-  "next_at": 1798693741.831,
+  "next_at": 1798697124,
   "pause": "",
   "requests": [],
   "organization_id": "6b31ed8f27f9b66c1beaf664",
