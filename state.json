@@ -673,7 +673,7 @@
       "month": "2026-12"
     },
     "f87e27ec8a95c48400ce74795b9d7fc456e8077e71dd1a766f7538776dfc675f": {
-      "status": "reserved",
+      "status": "uncertain",
       "file": "goal",
       "text": "+1840 verified followers 🎯🏆\n\nTry a New Angle 🎨\n\nKeep Chasing Your Goal 💫",
       "images": [
@@ -683,7 +683,8 @@
         "7a292765636b2fbacd20b914a07851c7ea90da6695e274fc6376ff5c9e3ca785"
       ],
       "attempts": 0,
-      "attempt_id": "52956262570:1"
+      "attempt_id": "52956262570:1",
+      "submission_started_at": 1798716443
     }
   },
   "next_at": 1798719741,
