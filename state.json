@@ -659,7 +659,7 @@
       "month": "2026-12"
     },
     "e8732e785771c9769e203241fea578a9b80ed313cc9dfe483e53f0888eaa7c4a": {
-      "status": "reserved",
+      "status": "uncertain",
       "file": "question",
       "text": "Mock progress: 449.2K / 500K 🎯\n\nThe target is 500K 🎯\n\nStay Focused ⚡",
       "images": [
@@ -669,7 +669,8 @@
         "374300a6e0aefb810b53eedfd0d711a49a152ccfb2003cb22005e2c868439961"
       ],
       "attempts": 0,
-      "attempt_id": "52947408724:1"
+      "attempt_id": "52947408724:1",
+      "submission_started_at": 1798712605
     }
   },
   "next_at": 1798716324,
