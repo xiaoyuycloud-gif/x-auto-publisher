@@ -713,9 +713,22 @@
       "attempts": 0,
       "buffer_id": "6b3659290ddb17bb3e703cd2",
       "month": "2026-12"
+    },
+    "02cb4ca93b44e15889529c4bb9be4440decc93687bafc2cffe71c159f1f875e2": {
+      "status": "reserved",
+      "file": "goal",
+      "text": "+1330 verified followers 🎯🌟\n\nMake Room 👋\n\nGo After Your Goal ⚡",
+      "images": [
+        "card-art-48-02cb4ca93b44e15889529c4bb9be4440decc93687bafc2cffe71c159f1f875e2.png"
+      ],
+      "image_hashes": [
+        "bd8ded25c24da65bd773fa329b56836b71e11e6496da008f79e770bd54eaea1f"
+      ],
+      "attempts": 0,
+      "attempt_id": "52982583469:1"
     }
   },
-  "next_at": 1798727542.981,
+  "next_at": 1798731407,
   "pause": "",
   "requests": [],
   "organization_id": "6b31ed8f27f9b66c1beaf664",
