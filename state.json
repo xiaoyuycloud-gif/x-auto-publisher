@@ -533,7 +533,7 @@
       "month": "2026-12"
     },
     "413d88a5d97ebef809cc78ca671cf4e71bd6532c70c4ba90e6e39c037a59529f": {
-      "status": "reserved",
+      "status": "uncertain",
       "file": "question",
       "text": "+2770 verified followers 🎯💪\n\nGrowth or Balance? 🌱\n\nGo After Your Goal ⚡",
       "images": [
@@ -543,7 +543,8 @@
         "aa9547539507416fb6a95052b9f622a22dd47a274cd56b0b6cabe5e55a4acdf3"
       ],
       "attempts": 0,
-      "attempt_id": "52875105122:1"
+      "attempt_id": "52875105122:1",
+      "submission_started_at": 1798678854
     }
   },
   "next_at": 1798682392,
