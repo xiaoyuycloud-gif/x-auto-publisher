@@ -631,7 +631,7 @@
       "month": "2026-12"
     },
     "2e6e347114183771d7b1c4b206a9ab3e80dff20f768b132402faf84a1661fe01": {
-      "status": "reserved",
+      "status": "uncertain",
       "file": "goal",
       "text": "+840 verified followers 🎯🌱\n\nStep Outside 🤍\n\nOne Goal, One Step ⏳",
       "images": [
@@ -641,7 +641,8 @@
         "a5772e511445253a79bfa0d38fea11d2cfb035096f99e29540857036cc93e935"
       ],
       "attempts": 0,
-      "attempt_id": "52929309090:1"
+      "attempt_id": "52929309090:1",
+      "submission_started_at": 1798704758
     }
   },
   "next_at": 1798708597,
