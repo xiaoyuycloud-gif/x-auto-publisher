@@ -671,9 +671,22 @@
       "attempts": 0,
       "buffer_id": "6b362d20897ea2906600af5f",
       "month": "2026-12"
+    },
+    "f87e27ec8a95c48400ce74795b9d7fc456e8077e71dd1a766f7538776dfc675f": {
+      "status": "reserved",
+      "file": "goal",
+      "text": "+1840 verified followers 🎯🏆\n\nTry a New Angle 🎨\n\nKeep Chasing Your Goal 💫",
+      "images": [
+        "card-art-45-f87e27ec8a95c48400ce74795b9d7fc456e8077e71dd1a766f7538776dfc675f.png"
+      ],
+      "image_hashes": [
+        "7a292765636b2fbacd20b914a07851c7ea90da6695e274fc6376ff5c9e3ca785"
+      ],
+      "attempts": 0,
+      "attempt_id": "52956262570:1"
     }
   },
-  "next_at": 1798716209.299,
+  "next_at": 1798719741,
   "pause": "",
   "requests": [],
   "organization_id": "6b31ed8f27f9b66c1beaf664",
