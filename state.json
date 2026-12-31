@@ -547,7 +547,7 @@
       "month": "2026-12"
     },
     "f2b198510f369b6494cf280a342a55b254ee99b0fbe55b23b55fa642a9c5976e": {
-      "status": "reserved",
+      "status": "uncertain",
       "file": "goal",
       "text": "Goal: 31.6M impressions 🎯\n\nAim for 15.9K verified followers\n\nOne Step at a Time ✨",
       "images": [
@@ -557,7 +557,8 @@
         "df7f0ad1ad46ba3a9f4ddf8ad06d586c6b212bd3f2aa1b096bc29d23ac554d2b"
       ],
       "attempts": 0,
-      "attempt_id": "52883027824:1"
+      "attempt_id": "52883027824:1",
+      "submission_started_at": 1798682485
     }
   },
   "next_at": 1798686384,
