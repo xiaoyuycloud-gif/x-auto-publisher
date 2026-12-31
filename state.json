@@ -561,7 +561,7 @@
       "month": "2026-12"
     },
     "e493c72e2df80ea3d8932a48492bef11388eaa225a9726885d2d240869edb079": {
-      "status": "reserved",
+      "status": "uncertain",
       "file": "quote",
       "text": "+2260 verified followers 🎯✨\n\nFollow an Idea 📝\n\nGo After Your Goal ⚡",
       "images": [
@@ -571,7 +571,8 @@
         "7efc1f719ee0766760b20d86e7cdf214627d699d29dfac42aea65bb16bd9955e"
       ],
       "attempts": 0,
-      "attempt_id": "52891428541:1"
+      "attempt_id": "52891428541:1",
+      "submission_started_at": 1798686459
     }
   },
   "next_at": 1798689997,
