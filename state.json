@@ -601,9 +601,22 @@
       "attempts": 0,
       "buffer_id": "6b35e3c35871fb99d5aefebb",
       "month": "2026-12"
+    },
+    "527aa73a9886c0f1aa37756f11e82d4448ff8646d5118ad14b1e073ce08fbd1d": {
+      "status": "reserved",
+      "file": "quote",
+      "text": "Mock progress: 480.5K / 500K 🎯\n\nOne step closer in spirit 🚀\n\nKeep Believing 💪",
+      "images": [
+        "card-rewards_mock-3703-527aa73a9886c0f1aa37756f11e82d4448ff8646d5118ad14b1e073ce08fbd1d.png"
+      ],
+      "image_hashes": [
+        "a451771bbc9536771ffa905e446fc6e09f58a488f1d4d79a313f8a0de334e86d"
+      ],
+      "attempts": 0,
+      "attempt_id": "52913632441:1"
     }
   },
-  "next_at": 1798697188.569,
+  "next_at": 1798700913,
   "pause": "",
   "requests": [],
   "organization_id": "6b31ed8f27f9b66c1beaf664",
