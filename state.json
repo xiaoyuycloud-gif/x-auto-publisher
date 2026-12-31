@@ -631,7 +631,7 @@
       "month": "2026-12"
     },
     "2e6e347114183771d7b1c4b206a9ab3e80dff20f768b132402faf84a1661fe01": {
-      "status": "uncertain",
+      "status": "sent",
       "file": "goal",
       "text": "+840 verified followers 🎯🌱\n\nStep Outside 🤍\n\nOne Goal, One Step ⏳",
       "images": [
@@ -641,25 +641,25 @@
         "a5772e511445253a79bfa0d38fea11d2cfb035096f99e29540857036cc93e935"
       ],
       "attempts": 0,
-      "attempt_id": "52929309090:1",
-      "submission_started_at": 1798704758
+      "buffer_id": "6b360e79066df54c82f453cd",
+      "month": "2026-12"
     }
   },
-  "next_at": 1798708597,
+  "next_at": 1798708482.14,
   "pause": "",
   "requests": [],
   "organization_id": "6b31ed8f27f9b66c1beaf664",
   "api_rate": {
     "remaining": {
       "15m": 149,
-      "24h": 580,
-      "30d": 922
+      "24h": 579,
+      "30d": 921
     },
     "reset_in": {
       "15m": 900,
-      "24h": 14444,
-      "30d": 2325808
+      "24h": 10681,
+      "30d": 2322045
     },
-    "observed_at": 1798700996
+    "observed_at": 1798704759
   }
 }
