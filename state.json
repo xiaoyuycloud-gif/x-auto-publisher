@@ -715,7 +715,7 @@
       "month": "2026-12"
     },
     "02cb4ca93b44e15889529c4bb9be4440decc93687bafc2cffe71c159f1f875e2": {
-      "status": "uncertain",
+      "status": "sent",
       "file": "goal",
       "text": "+1330 verified followers 🎯🌟\n\nMake Room 👋\n\nGo After Your Goal ⚡",
       "images": [
@@ -725,25 +725,25 @@
         "bd8ded25c24da65bd773fa329b56836b71e11e6496da008f79e770bd54eaea1f"
       ],
       "attempts": 0,
-      "attempt_id": "52982583469:1",
-      "submission_started_at": 1798727629
+      "buffer_id": "6b3667cf897ea290661bb352",
+      "month": "2026-12"
     }
   },
-  "next_at": 1798731407,
+  "next_at": 1798731052.101,
   "pause": "",
   "requests": [],
   "organization_id": "6b31ed8f27f9b66c1beaf664",
   "api_rate": {
     "remaining": {
       "15m": 149,
-      "24h": 597,
-      "30d": 916
+      "24h": 596,
+      "30d": 915
     },
     "reset_in": {
       "15m": 900,
-      "24h": 78964,
-      "30d": 2302924
+      "24h": 75215,
+      "30d": 2299174
     },
-    "observed_at": 1798723880
+    "observed_at": 1798727630
   }
 }
